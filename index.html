@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,13 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
   <meta name="description" content="All Eyes on Us Uganda empowers vulnerable children and young people through dance, acrobatics, music, cultural expression and talent development.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="All Eyes on Us Uganda | Kalleous Organization Ltd.">
+  <meta property="og:description" content="Empowering vulnerable children and young people through dance, acrobatics, music, cultural expression and talent development.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:type" content="website">
+
   <title>All Eyes on Us Uganda | Kalleous Organization Ltd.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="header.css">
+
   <script src="header.js" defer></script>
 
   <style>
@@ -25,9 +34,15 @@
       --muted: #cccccc;
     }
 
-    * { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -37,30 +52,78 @@
       overflow-x: hidden;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    img { max-width: 100%; display: block; }
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
     .container {
       width: min(1200px, 92%);
       margin: auto;
     }
 
-    /* HERO */
+    /* HERO VIDEO BACKGROUND */
 
     .hero {
       min-height: 540px;
       position: relative;
       display: flex;
       align-items: center;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.65) 48%, rgba(0,0,0,.12)),
-        url("assets/breakfast.jpg") center 38% / cover no-repeat;
+      overflow: hidden;
+      isolation: isolate;
+      background: #080808 url("assets/breakfast.jpg") center 100% / cover no-repeat;
       border-bottom: 7px solid var(--yellow);
     }
 
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      z-index: -2;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, .88) 0%,
+        rgba(0, 0, 0, .68) 48%,
+        rgba(0, 0, 0, .30) 100%
+      );
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-brand-logo {
+      position: absolute;
+      top: 24px;
+      right: 4%;
+      z-index: 3;
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      background: rgba(0, 0, 0, .45);
+      border-radius: 50%;
+      padding: 7px;
+      border: 1px solid rgba(255, 255, 255, .35);
+    }
+
     .hero-content {
-      padding: 75px 0;
+      padding: 48px 0;
       max-width: 720px;
       position: relative;
       z-index: 2;
@@ -78,18 +141,20 @@
     }
 
     .hero h1 {
-      font-size: clamp(36px, 5.5vw, 66px);
-      line-height: 1.06;
-      margin: 20px 0;
+      font-size: clamp(32px, 4.5vw, 56px);
+      line-height: 1.12;
+      margin: 16px 0;
       font-weight: 900;
     }
 
-    .hero h1 span { color: var(--yellow); }
+    .hero h1 span {
+      color: var(--yellow);
+    }
 
     .hero-description {
       color: #eee;
-      font-size: 17px;
-      line-height: 1.8;
+      font-size: 16px;
+      line-height: 1.75;
       max-width: 620px;
     }
 
@@ -97,7 +162,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 13px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
 
     .button {
@@ -130,7 +195,7 @@
       filter: brightness(1.1);
     }
 
-    /* PROGRAMME STRIP */
+    /* PROGRAMMES */
 
     .programme-strip {
       background: white;
@@ -158,6 +223,8 @@
     .programme-card {
       text-align: center;
       min-width: 0;
+      background-color: white;
+      border-color: white;
     }
 
     .programme-card img {
@@ -176,13 +243,13 @@
     }
 
     .programme-card h3 {
-      color: #111;
+      color: #000;
       font-size: 15px;
       margin: 12px 0 5px;
     }
 
     .programme-card p {
-      color: #666;
+      color: #322c2c;
       font-size: 12px;
       line-height: 1.5;
     }
@@ -201,6 +268,11 @@
       letter-spacing: 3px;
     }
 
+    .impact-section .section-kicker,
+    .social-section .section-kicker {
+      color: var(--red);
+    }
+
     .about-layout {
       display: grid;
       grid-template-columns: 1.2fr .8fr;
@@ -215,6 +287,11 @@
       margin: 12px 0;
     }
 
+    .impact-section h2,
+    .social-section h2 {
+      color: #111;
+    }
+
     .about-section p {
       color: #ddd;
       line-height: 1.9;
@@ -227,19 +304,21 @@
       padding: 25px;
     }
 
-    .mission-card h3 { color: var(--yellow); }
+    .mission-card h3 {
+      color: var(--yellow);
+    }
 
     /* IMPACT */
 
     .impact-section {
       padding: 75px 0;
-      background: #080808;
-      border-top: 3px solid var(--yellow);
+      background: #ffffff;
+      border-top: 3px solid var(--black);
     }
 
     .impact-intro {
       max-width: 800px;
-      color: #ccc;
+      color: #000000;
       line-height: 1.8;
     }
 
@@ -251,32 +330,65 @@
     }
 
     .impact-card {
+      position: relative;
+      min-height: 350px;
+      overflow: hidden;
+      border: 1px solid rgba(252, 220, 4, 0.25);
+      border-radius: 22px;
+      display: flex;
+      align-items: flex-end;
+      background: #161616;
+      transition: transform 0.3s ease;
+    }
+
+    .impact-card .card-background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.6s ease;
+    }
+
+    .impact-card:hover .card-background {
+      transform: scale(1.06);
+    }
+
+    .impact-card .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.75) 40%,
+        rgba(0, 0, 0, 0.25) 75%,
+        rgba(0, 0, 0, 0.05) 100%
+      );
+    }
+
+    .impact-card .card-content {
+      position: relative;
+      z-index: 2;
       padding: 24px;
-      background: #181818;
-      border: 1px solid #635900;
-      border-radius: 13px;
+      width: 100%;
     }
 
-    .impact-card span {
-      font-size: 28px;
+    .impact-card .card-content h3 {
       color: var(--yellow);
+      font-size: 21px;
+      margin: 0 0 12px;
     }
 
-    .impact-icon {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-    }
-
-    .impact-card h3 {
-      color: var(--yellow);
-      font-size: 17px;
-    }
-
-    .impact-card p {
-      color: #ccc;
-      font-size: 13px;
+    .impact-card .card-content p {
+      color: white;
+      font-size: 14px;
       line-height: 1.7;
+      margin: 0;
+    }
+
+    .impact-card:hover {
+      transform: translateY(-4px);
     }
 
     .impact-note {
@@ -293,7 +405,11 @@
 
     .partner-section {
       padding: 65px 0;
-      background: linear-gradient(110deg, var(--yellow) 0 70%, var(--red) 70%);
+      background: linear-gradient(
+        110deg,
+        var(--yellow) 0 70%,
+        var(--red) 70%
+      );
       color: #080808;
     }
 
@@ -304,9 +420,13 @@
       gap: 30px;
     }
 
-    .partner-layout > div:first-child { max-width: 700px; }
+    .partner-layout > div:first-child {
+      max-width: 700px;
+    }
 
-    .partner-section .section-kicker { color: #a00000; }
+    .partner-section .section-kicker {
+      color: #a00000;
+    }
 
     .partner-section p {
       line-height: 1.8;
@@ -323,7 +443,7 @@
       color: white;
     }
 
-    /* GALLERY PREVIEW */
+    /* GALLERY */
 
     .gallery-section {
       background: #151515;
@@ -339,7 +459,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 13px;
-      margin-top: 25px;
+      margin: 25px 0 24px;
     }
 
     .gallery-grid img {
@@ -355,7 +475,7 @@
     .social-section {
       padding: 65px 0;
       text-align: center;
-      background: #111;
+      background: #ffffff;
       border-top: 3px solid var(--red);
     }
 
@@ -365,7 +485,7 @@
     }
 
     .social-section > .container > p {
-      color: #ccc;
+      color: #000000;
       line-height: 1.8;
     }
 
@@ -411,7 +531,7 @@
       color: white;
     }
 
-    /* SUPPORT BANNER */
+    /* SUPPORT */
 
     .support-section {
       padding: 55px 0;
@@ -446,7 +566,9 @@
       padding: 45px 0;
     }
 
-    .footer-grid h3 { color: var(--yellow); }
+    .footer-grid h3 {
+      color: var(--yellow);
+    }
 
     .footer-grid p,
     .footer-grid a {
@@ -455,9 +577,11 @@
       line-height: 2;
     }
 
-    .footer-grid a:hover { color: var(--yellow); }
+    .footer-grid a:hover {
+      color: var(--yellow);
+    }
 
-    /* FOOTER SPONSOR LOGOS */
+    /* SPONSOR LOGOS */
 
     .footer-sponsors {
       text-align: center;
@@ -502,54 +626,117 @@
       line-height: 1.8;
     }
 
-    /* MOBILE */
+    /* RESPONSIVE */
 
-    @media(max-width: 800px) {
-      .about-layout { grid-template-columns: 1fr; }
+    @media (max-width: 800px) {
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
 
-      .programme-grid { grid-template-columns: repeat(3, 1fr); }
+      .programme-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
 
-      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-      .partner-layout { display: block; }
+      .partner-layout {
+        display: block;
+      }
 
-      .partner-actions { margin-top: 20px; }
+      .partner-actions {
+        margin-top: 20px;
+      }
 
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
-    @media(max-width: 500px) {
-      .hero { min-height: 520px; }
+    @media (max-width: 600px) {
+      .impact-card {
+        min-height: 320px;
+      }
 
-      .hero-content { padding: 55px 0; }
+      .impact-card .card-content {
+        padding: 24px;
+      }
 
-      .hero-description { font-size: 14px; }
+      .impact-card .card-content h3 {
+        font-size: 21px;
+      }
 
-      .programme-grid { grid-template-columns: repeat(2, 1fr); }
+      .impact-card .card-content p {
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero {
+        min-height: 520px;
+      }
+
+      .hero-content {
+        padding: 60px 0 45px;
+      }
+
+      .hero h1 {
+        font-size: clamp(29px, 8vw, 38px);
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-brand-logo {
+        width: 58px;
+        height: 58px;
+        top: 15px;
+        right: 4%;
+      }
+
+      .programme-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
       .programme-card img {
         width: 125px;
         height: 125px;
       }
 
-      .impact-grid { grid-template-columns: 1fr; }
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
 
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
 
-      .gallery-grid img { height: 150px; }
+      .gallery-grid img {
+        height: 150px;
+      }
 
-      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
 
-      .footer-sponsor-logos { gap: 22px; }
+      .footer-sponsor-logos {
+        gap: 22px;
+      }
 
       .footer-sponsor-logos img {
         width: 48px;
         height: 48px;
       }
 
-      .social-links { gap: 12px; }
+      .social-links {
+        gap: 12px;
+      }
 
       .social-link {
         width: 105px;
@@ -562,16 +749,22 @@
       }
     }
 
-    /* HOMEPAGE HERO ZOOM-OUT EFFECT */
+    /* REDUCED MOTION ACCESSIBILITY */
 
-    @keyframes heroZoomOut {
-      from { transform: scale(1.25); }
-      to { transform: scale(1); }
-    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video {
+        display: none;
+      }
 
-    .hero {
-      background-size: 125%;
-      animation: heroZoomOut 8s ease-out forwards;
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -582,12 +775,36 @@
 
   <main>
 
-    <!-- HERO -->
+    <!-- HERO VIDEO SECTION -->
     <section class="hero">
+
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/breakfast.jpg"
+        aria-hidden="true"
+      >
+        <source src="assets/breakfast1.mp4" type="video/mp4">
+        Your browser does not support background video.
+      </video>
+
+      <!-- ORGANISATION LOGO -->
+      <img
+        src="assets/logo.png"
+        alt="All Eyes on Us Uganda logo"
+        class="hero-brand-logo"
+      >
+
       <div class="container">
         <div class="hero-content">
 
-          <span class="hero-tag">UGANDA • COMMUNITY-BASED ORGANIZATION</span>
+          <span class="hero-tag">
+            UGANDA • COMMUNITY-BASED ORGANIZATION
+          </span>
 
           <h1>
             We are not just teaching children how to dance;
@@ -618,6 +835,7 @@
       <div class="container">
 
         <h2>Our Programmes</h2>
+
         <p class="programme-strip-intro">
           Discover how we use creativity, culture and learning to create opportunities.
         </p>
@@ -664,38 +882,49 @@
 
         <div>
           <p class="section-kicker">WHO WE ARE</p>
+
           <h2>All Eyes on Us Uganda</h2>
 
           <p>
-            All Eyes on Us Uganda – Kalleous Organization Ltd. is a community-based organization
-            dealing with young homeless and needy children/youth ranging from 4 to 24 years who are skilled in art and craft, hairdressing, brass band, dance, acrobatics and other talents.
+            All Eyes on Us Uganda – Kalleous Organization Ltd. is a
+            community-based organization dealing with young homeless and
+            needy children/youth ranging from 4 to 24 years who are skilled
+            in art and craft, hairdressing, brass band, dance, acrobatics
+            and other talents.
           </p>
 
           <p>
-            All Eyes On Us Uganda has ever participated in East Africa Got Talent (EAGT) and we ended up in semi-final (second position) in 2016 and we have also participated in other competitions.
+            All Eyes on Us Uganda competed in East Africa's Got Talent (EAGT),
+            reaching the semi-finals (second place) and participating in
+            other competitions.
           </p>
 
           <p>
-            All eyes on us has also performed in different parts of Uganda like Mukono, Jinja, Fort Portal, Masaka, Rukingiri, and many others.
+            All Eyes on Us has also performed in different parts of Uganda
+            like Mukono, Jinja, Fort Portal, Masaka, Rukungiri, and many others.
           </p>
 
-          <a href="people.html" class="button button-yellow">Learn About Us →</a>
+          <a href="people.html" class="button button-yellow">
+            Learn About Us →
+          </a>
         </div>
 
         <div class="mission-card">
           <h3>Our Mission</h3>
+
           <p>
-            To empower the education of vulnerable children and young people by nurturing
-            their talents, developing practical skills and creating
-            opportunities through dance, acrobatics, music and cultural
-            expression.
+            To empower the education of vulnerable children and young people
+            by nurturing their talents, developing practical skills and
+            creating opportunities through dance, acrobatics, music and
+            cultural expression.
           </p>
 
           <h3>Our Vision</h3>
+
           <p>
             A society where every child and young person has the opportunity
-            to discover their potential and build a better future through education,
-            creativity and opportunity.
+            to discover their potential and build a better future through
+            education, creativity and opportunity.
           </p>
         </div>
 
@@ -707,6 +936,7 @@
       <div class="container">
 
         <p class="section-kicker">OUR IMPACT</p>
+
         <h2>Every Talent Deserves an Opportunity.</h2>
 
         <p class="impact-intro">
@@ -718,39 +948,79 @@
         <div class="impact-grid">
 
           <article class="impact-card">
-            <span><img src="assets/children.png" alt="Children Participating" class="impact-icon"></span>
-            <h3>Children Participating</h3>
-            <p>
-              We document the children and young people taking part in
-              our activities and training.
-            </p>
+            <img
+              src="assets/our-story.jpg"
+              alt="Children participating in activities"
+              class="card-background"
+              loading="lazy"
+            >
+
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+              <h3>Children Participating</h3>
+              <p>
+                We document the children and young people taking part
+                in our activities and training.
+              </p>
+            </div>
           </article>
 
           <article class="impact-card">
-            <span><img src="assets/performance.png" alt="Performances" class="impact-icon"></span>
-            <h3>Performances</h3>
-            <p>
-              We record performances, showcases and community events
-              involving our participants.
-            </p>
+            <img
+              src="assets/gallery/Dance7.jpg"
+              alt="Young people performing"
+              class="card-background"
+              loading="lazy"
+            >
+
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+              <h3>Performances</h3>
+              <p>
+                We record performances, showcases and community events
+                involving our participants.
+              </p>
+            </div>
           </article>
 
           <article class="impact-card">
-            <span><img src="assets/school.png" alt="Schools & Communities" class="impact-icon"></span>
-            <h3>Schools & Communities</h3>
-            <p>
-              We track the schools, communities and groups reached
-              through our activities.
-            </p>
+            <img
+              src="assets/Scout.jpg"
+              alt="Community and scouting activities"
+              class="card-background"
+              loading="lazy"
+            >
+
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+              <h3>Schools &amp; Communities</h3>
+              <p>
+                We track the schools, communities and groups reached
+                through our activities.
+              </p>
+            </div>
           </article>
 
           <article class="impact-card">
-            <span><img src="assets/skills.png" alt="Skills & Stories" class="impact-icon"></span>
-            <h3>Skills & Stories</h3>
-            <p>
-              We highlight participant development, achievements and
-              personal success stories.
-            </p>
+            <img
+              src="assets/Acrobatics performance.jpg"
+              alt="Young people developing their talents"
+              class="card-background"
+              loading="lazy"
+            >
+
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+              <h3>Skills &amp; Stories</h3>
+              <p>
+                We highlight participant development, achievements and
+                personal success stories.
+              </p>
+            </div>
           </article>
 
         </div>
@@ -774,6 +1044,7 @@
 
         <div>
           <p class="section-kicker">PARTNER WITH US</p>
+
           <h2>Let's Create Opportunities Together.</h2>
 
           <p>
@@ -801,6 +1072,7 @@
       <div class="container">
 
         <p class="section-kicker">OUR JOURNEY</p>
+
         <h2>Creativity in Action.</h2>
 
         <p>
@@ -808,13 +1080,11 @@
         </p>
 
         <div class="gallery-grid">
-          <img src="assets/band.jpg" alt="Music and band activities" loading="lazy">
-          <img src="assets/gallery/Dance7.jpg" alt="Dance activities" loading="lazy">
-          <img src="assets/Acrobatics performance.jpg" alt="Acrobatics activities" loading="lazy">
-          <img src="assets/Scout.jpg" alt="Scouting activities" loading="lazy">
+          <img src="assets/gallery/band10.jpg" alt="Music and band activities" loading="lazy">
+          <img src="assets/gallery/Dance1.jpg" alt="Dance activities" loading="lazy">
+          <img src="assets/gallery/acrobatics10.jpg" alt="Acrobatics activities" loading="lazy">
+          <img src="assets/gallery/scouting5.jpg" alt="Scouting activities" loading="lazy">
         </div>
-
-        <br>
 
         <a href="gallery.html" class="button button-yellow">
           View Full Gallery →
@@ -828,6 +1098,7 @@
       <div class="container">
 
         <p class="section-kicker">STAY CONNECTED</p>
+
         <h2>Follow Our Journey</h2>
 
         <p>
@@ -837,34 +1108,46 @@
 
         <div class="social-links">
 
-          <a class="social-link"
-             href="https://www.facebook.com/share/1FsStoq5JU/?mibextid=wwXIfr"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Follow us on Facebook">
+          <a
+            class="social-link"
+            href="https://www.facebook.com/share/1FsStoq5JU/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow us on Facebook"
+          >
             <img src="assets/facebook.png" alt="Facebook">
             <span>Facebook</span>
           </a>
 
-          <a class="social-link"
-             href="https://www.youtube.com/@alleyesonusugandaofficial"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Subscribe on YouTube">
+          <a
+            class="social-link"
+            href="https://www.youtube.com/@alleyesonusugandaofficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Subscribe on YouTube"
+          >
             <img src="assets/YouTube.png" alt="YouTube">
             <span>YouTube</span>
           </a>
 
-          <a class="social-link"
-             href="https://www.instagram.com/Alleyesonusugandaofficial"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Follow us on Instagram">
+          <a
+            class="social-link"
+            href="https://www.instagram.com/Alleyesonusugandaofficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow us on Instagram"
+          >
             <img src="assets/instagram.png" alt="Instagram">
             <span>Instagram</span>
           </a>
 
-          <a class="social-link"
-             href="https://www.tiktok.com/@Alleyesonusuganda"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Follow us on TikTok">
+          <a
+            class="social-link"
+            href="https://www.tiktok.com/@Alleyesonusuganda"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow us on TikTok"
+          >
             <img src="assets/tiktok.png" alt="TikTok">
             <span>TikTok</span>
           </a>
@@ -906,16 +1189,20 @@
 
       <div>
         <h3>ALL EYES ON US UGANDA</h3>
+
         <p>Kalleous Organization Ltd.</p>
+
         <p>
           Turning Talent Into Opportunity.
           Transforming Lives Through Creativity.
         </p>
+
         <p>Uganda • Community-Based Organization</p>
       </div>
 
       <div>
         <h3>Explore</h3>
+
         <a href="people.html">About Us</a><br>
         <a href="program.html">Our Programmes</a><br>
         <a href="impact.html">Our Impact</a><br>
@@ -925,10 +1212,23 @@
 
       <div>
         <h3>Contact Us</h3>
+
         <p>Phone: +256 705 446043</p>
-        <p>Email: <a href="mailto:luwaga02moses@gmail.com">luwaga02moses@gmail.com</a></p>
+
+        <p>
+          Email:
+          <a href="mailto:luwaga02moses@gmail.com">
+            luwaga02moses@gmail.com
+          </a>
+        </p>
+
         <p>Location: Nsambya Kevina, Kampala, Uganda</p>
-        <a href="https://wa.me/256705446043" target="_blank" rel="noopener noreferrer">
+
+        <a
+          href="https://wa.me/256705446043"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           WhatsApp Us →
         </a>
       </div>
@@ -938,39 +1238,21 @@
     <!-- FOOTER SPONSORS -->
     <div class="container footer-sponsors">
 
-      <h4>Our Sponsors & Supporters</h4>
+      <h4>Our Sponsors &amp; Supporters</h4>
 
       <div class="footer-sponsor-logos">
 
-        <img src="assets/scout-logo.png"
-             alt="Makindye scouts"
-             title="Makindye scouts"
-             loading="lazy">
+        <img src="assets/scout-logo.png" alt="Makindye Scouts" title="Makindye Scouts" loading="lazy">
 
-        <img src="assets/jardevtech.jpg"
-             alt="JardevTech"
-             title="JardevTech"
-             loading="lazy">
+        <img src="assets/jardevtech.jpg" alt="JardevTech" title="JardevTech" loading="lazy">
 
-             <img src="assets/uwocaso.png"
-             alt="UWOCASO"
-             title="UWOCASO"
-             loading="lazy">
+        <img src="assets/uwocaso.png" alt="UWOCASO" title="UWOCASO" loading="lazy">
 
-             <img src="assets/wmf.png"
-             alt="WMF"
-             title="WMF"
-             loading="lazy">
+        <img src="assets/wmf.png" alt="WMF" title="WMF" loading="lazy">
 
-        <img src="assets/westscoutsuganda.png"
-             alt="West Scouts Uganda"
-             title="West Scouts Uganda"
-             loading="lazy">
+        <img src="assets/westscoutsuganda.png" alt="West Scouts Uganda" title="West Scouts Uganda" loading="lazy">
 
-        <img src="assets/one-scout-uganda.png"
-             alt="One Scouts Uganda"
-             title="One Scouts Uganda"
-             loading="lazy">
+        <img src="assets/one-scout-uganda.png" alt="One Scouts Uganda" title="One Scouts Uganda" loading="lazy">
 
       </div>
 
