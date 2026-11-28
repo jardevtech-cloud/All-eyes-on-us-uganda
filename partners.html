@@ -7,6 +7,12 @@
 
     <title>Partner With Us | All Eyes on Us Uganda</title>
     <meta name="description" content="Partner with All Eyes on Us Uganda to support young people through creativity, education, talent development and community participation.">
+    <meta property="og:title" content="Partner With Us | All Eyes on Us Uganda">
+    <meta property="og:description" content="Partner with All Eyes on Us Uganda to support young people through creativity, education, talent development and community participation.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Partner With Us | All Eyes on Us Uganda">
+    <meta name="twitter:description" content="Partner with All Eyes on Us Uganda to support young people through creativity, education, talent development and community participation.">
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="header.css">
@@ -14,7 +20,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -113,7 +119,7 @@
         }
 
         .section {
-            padding: 75px 7%;
+            padding: var(--section-space) var(--layout-gutter);
         }
 
         .section-heading {
@@ -160,7 +166,7 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
-            max-width: 1150px;
+            max-width: var(--container);
             margin: auto;
         }
 
@@ -309,7 +315,7 @@
         }
 
         .contact-section {
-            padding: 75px 7%;
+            padding: var(--section-space) var(--layout-gutter);
             background: #f8f8f8;
         }
 
@@ -415,7 +421,11 @@
             }
 
             .section {
-                padding: 55px 6%;
+                padding: var(--section-space-mobile) var(--layout-gutter);
+            }
+
+            .contact-section {
+                padding: var(--section-space-mobile) var(--layout-gutter);
             }
 
             .contact-box {
@@ -434,6 +444,7 @@
     <div id="site-header"></div>
     <div class="uganda-stripe"></div>
 
+    <main id="main-content" tabindex="-1">
     <!-- HERO -->
     <section class="partner-hero">
         <div class="hero-content">
@@ -780,6 +791,8 @@
         </div>
 
     </section>
+
+    </main>
 
     <!-- FOOTER -->
     <footer class="site-footer">

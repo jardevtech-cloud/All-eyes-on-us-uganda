@@ -11,6 +11,24 @@
     font-family: 'DM Sans', sans-serif;
 }
 
+.site-skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1001;
+    padding: 10px 14px;
+    transform: translateY(calc(-100% - 12px));
+    border: 2px solid #D9232A;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #111111;
+    font-weight: 700;
+}
+
+.site-skip-link:focus {
+    transform: translateY(0);
+}
+
 .site-nav-wrap {
     width: min(1300px, 94%);
     min-height: 88px;

@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
   <meta name="description" content="Meet the founder, members and contributors of All Eyes on Us Uganda – Kalleous Organization Ltd.">
+  <meta property="og:title" content="About Us | All Eyes on Us Uganda">
+  <meta property="og:description" content="Meet the founder, members and contributors of All Eyes on Us Uganda – Kalleous Organization Ltd.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="About Us | All Eyes on Us Uganda">
+  <meta name="twitter:description" content="Meet the founder, members and contributors of All Eyes on Us Uganda – Kalleous Organization Ltd.">
   <title>About Us | All Eyes on Us Uganda</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="header.css">
@@ -52,7 +58,7 @@
     }
 
     .container {
-      width: min(1200px, 92%);
+      width: min(var(--container), 92%);
       margin: auto;
     }
 
@@ -404,7 +410,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 22px;
     width: 100%;
-    max-width: 1400px;
+    max-width: var(--container);
     margin: 40px auto;
     padding: 20px;
     box-sizing: border-box;
@@ -441,6 +447,16 @@
     object-fit: cover;
     object-position: center top;
     display: block;
+}
+
+.member-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--yellow);
+    background: linear-gradient(135deg, #292929, #080808 75%);
+    font-size: clamp(5rem, 11vw, 9rem);
+    font-weight: 900;
 }
 
 /* IMAGE OVERLAY */
@@ -583,6 +599,18 @@
       width: auto;
       height: auto;
       object-fit: contain;
+    }
+
+    .contributor-logo--group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .contributor-logo--group img {
+      width: 100%;
+      max-width: 80px;
+      max-height: 80px;
     }
 
     .contributor-logo .text-logo {
@@ -761,7 +789,7 @@
 
   <div class="flag-stripe"></div>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <!-- HERO -->
     <section class="about-hero">
@@ -831,7 +859,7 @@
             src="assets/our-story.jpg"
             alt="All Eyes on Us Uganda community activities"
             class="history-image"
-          >
+           loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -952,7 +980,7 @@
             alt="Founder of All Eyes on Us Uganda, Luwaga Moses"
             class="founder-photo"
             loading="lazy"
-          >
+           decoding="async">
 
           <div class="founder-caption">
             <strong>Luwaga Moses</strong>
@@ -1031,7 +1059,7 @@
                   alt="Jacky – Member of All Eyes on Us Uganda"
                   class="member-photo"
                  loading="lazy"
-    >
+     decoding="async">
 
              <h3>Jacky</h3>
              <p>Member</p>
@@ -1044,7 +1072,7 @@
                alt="Akram – Member of All Eyes on Us Uganda"
                 class="member-photo"
                 loading="lazy"
-    >
+     decoding="async">
             <h3>Akram</h3>
             <p>Member</p>
           </article>
@@ -1055,7 +1083,7 @@
         alt="Malik – Member of All Eyes on Us Uganda"
         class="member-photo"
         loading="lazy"
-    >
+     decoding="async">
             <h3>Malik</h3>
             <p>Member</p>
           </article>
@@ -1066,7 +1094,7 @@
              alt="Ricky – Member of All Eyes on Us Uganda"
             class="member-photo"
              loading="lazy"
-    >
+     decoding="async">
             <h3>Ricky</h3>
             <p>Member</p>
           </article>
@@ -1077,7 +1105,7 @@
                   alt="Peace – Member of All Eyes on Us Uganda"
                  class="member-photo"
                   loading="lazy"
-    >
+     decoding="async">
             <h3>Peace</h3>
             <p>Member</p>
           </article>
@@ -1088,7 +1116,7 @@
         alt="Rayan – Member of All Eyes on Us Uganda"
         class="member-photo"
         loading="lazy"
-      >
+       decoding="async">
             <h3>Rayan</h3>
             <p>Member</p>
           </article>
@@ -1099,7 +1127,7 @@
         alt="Ivan – Member of All Eyes on Us Uganda"
         class="member-photo"
         loading="lazy"
-    >
+     decoding="async">
             <h3>Ivan</h3>
             <p>Member</p>
           </article>
@@ -1109,7 +1137,7 @@
         src="assets/imran.jpg"
         alt="Imran – Member of All Eyes on Us Uganda"
         class="member-photo"
-        loading="lazy">
+        loading="lazy" decoding="async">
             <h3>Imran</h3>
             <p>Member</p>
           </article>
@@ -1120,7 +1148,7 @@
         alt="Emma – Member of All Eyes on Us Uganda"
         class="member-photo"
         loading="lazy"
-    >
+     decoding="async">
             <h3>Emma</h3>
             <p>Member</p>
           </article>
@@ -1131,106 +1159,61 @@
         alt="Deo – Member of All Eyes on Us Uganda"
         class="member-photo"
         loading="lazy"
-    >
+     decoding="async">
             <h3>Deo</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src="assets/Lucy.jpg"
-        alt="Lucy – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">L</div>
             <h3>Lucy</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src="assets/Suzan.jpg"
-        alt="Suzan – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">S</div>
             <h3>Suzan</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src="assets/Christopher.jpg"
-        alt="Christopher – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
-            <h3>Christopher </h3>
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">C</div>
+            <h3>Christopher</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src="assets/Calvin.jpg"
-        alt="Calvin – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">C</div>
             <h3>Calvin</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src=" assets/Ronnie.jpg"
-        alt="Ronnie – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">R</div>
             <h3>Ronnie</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src="assets/Patience.jpg"
-        alt="Patience – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">P</div>
             <h3>Patience</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src="assets/Peter.jpg"
-        alt="Peter – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">P</div>
             <h3>Peter</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src="assets/jeremoth.jpg"
-        alt="jeremoth – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">J</div>
             <h3>Jeremoth</h3>
             <p>Member</p>
           </article>
 
           <article class="member-card">
-            <img
-        src="assets/betty.jpg"
-        alt="betty – Member of All Eyes on Us Uganda"
-        class="member-photo"
-        loading="lazy"
-    >
+            <div class="member-photo member-photo-placeholder" aria-hidden="true">B</div>
             <h3>Betty</h3>
             <p>Member</p>
           </article>
@@ -1240,18 +1223,19 @@
       </div>
     </section>
 
-    <!-- OTHER CONTRIBUTORS -->
+    <!-- PARTNERS AND CONTRIBUTORS -->
     <section class="contributors-section">
       <div class="container">
 
         <div class="section-heading">
           <span class="section-label">OUR SUPPORT NETWORK</span>
 
-          <h2>Other Contributors</h2>
+          <h2>Our Partners and Contributors</h2>
 
           <p>
-            We appreciate the organizations and contributors whose
-            skills, creativity and support help strengthen our work.
+            We value the partners and contributors whose collaboration
+            helps us support young people, strengthen communities and
+            create opportunities.
           </p>
         </div>
 
@@ -1263,7 +1247,7 @@
               <img
                 src="assets/logo.png"
                 alt="All Eyes on Us Uganda logo"
-              >
+               loading="lazy" decoding="async">
             </div>
 
             <h3>All Eyes on Us Art & Creativity</h3>
@@ -1281,49 +1265,47 @@
               <img
                 src="assets/jardevtech.jpg"
                 alt="JardevTech logo"
-              >
+               loading="lazy" decoding="async">
             </div>
 
             <h3>JardevTech</h3>
 
             <p>
-              Supporting the organization's digital presence,
-              website development and technology-related services.
+              Together with JardevTech, we have built websites to help
+              other NGOs establish an online presence.
             </p>
 
           </article>
 
           <article class="contributor-card">
 
-            <div class="contributor-logo">
+            <div class="contributor-logo contributor-logo--group">
               <img
                 src="assets/scout-logo.png"
-                alt="Makindye Scout Council logo"
+                alt="Makindye Scouts logo"
+                loading="lazy"
+                decoding="async"
               >
-            </div>
-
-            <h3>Makindye Scout Council</h3>
-
-            <p>
-              A community contributor connected with scouting,
-              youth participation and community development.
-            </p>
-
-          </article>
-
-          <article class="contributor-card">
-
-            <div class="contributor-logo">
               <img
                 src="assets/westscoutsuganda.png"
                 alt="West Scouts Uganda logo"
+                loading="lazy"
+                decoding="async"
+              >
+              <img
+                src="assets/one-scout-uganda.png"
+                alt="One Scouts Uganda logo"
+                loading="lazy"
+                decoding="async"
               >
             </div>
 
-            <h3>West Scouts Uganda</h3>
+            <h3>Scouting Partners</h3>
 
             <p>
-              Supporting the organization by creating opportunities, community engagement through scouting activities and connecting us to events, linking us with clients they continue to play an important role in our growth and development.
+              Through camps and campaigns with Makindye Scouts, West Scouts
+              Uganda and One Scouts Uganda, we promote the spirit and value
+              of scouting in Uganda.
             </p>
 
           </article>
@@ -1332,15 +1314,39 @@
 
             <div class="contributor-logo">
               <img
-                src="assets/one-scout-uganda.png"
-                alt="One Scouts Uganda logo"
+                src="assets/uwocaso.png"
+                alt="UWOCASO logo"
+                loading="lazy"
+                decoding="async"
               >
             </div>
 
-            <h3>One Scouts Uganda</h3>
+            <h3>UWOCASO</h3>
 
             <p>
-              Supporting the organization by creating opportunities, community engagement through scouting activities and connecting us to events, linking us with clients they continue to play an important role in our growth and development.
+              We have participated in five editions of UWOCASO’s annual
+              public dance workout, raising breast cancer awareness and
+              encouraging routine screening and early detection.
+            </p>
+
+          </article>
+
+          <article class="contributor-card">
+
+            <div class="contributor-logo">
+              <img
+                src="assets/wmf.png"
+                alt="Wembley Mo Foundation logo"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <h3>Wembley Mo Foundation</h3>
+
+            <p>
+              Together with Wembley Mo Foundation, we support children
+              and young people in underserved communities.
             </p>
 
           </article>

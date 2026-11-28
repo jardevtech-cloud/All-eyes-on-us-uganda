@@ -8,6 +8,12 @@
     <title>Our Programs | All Eyes on Us Uganda</title>
 
     <meta name="description" content="Discover the dance, acrobatics, music, scouting and education support programmes of All Eyes on Us Uganda.">
+    <meta property="og:title" content="Our Programs | All Eyes on Us Uganda">
+    <meta property="og:description" content="Discover the dance, acrobatics, music, scouting and education support programmes of All Eyes on Us Uganda.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Our Programs | All Eyes on Us Uganda">
+    <meta name="twitter:description" content="Discover the dance, acrobatics, music, scouting and education support programmes of All Eyes on Us Uganda.">
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="header.css">
@@ -15,7 +21,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -89,7 +95,7 @@
         }
 
         .section {
-            padding: 75px 7%;
+            padding: var(--section-space) var(--layout-gutter);
         }
 
         .section-heading {
@@ -136,7 +142,7 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 28px;
-            max-width: 1150px;
+            max-width: var(--container);
             margin: auto;
         }
 
@@ -149,7 +155,7 @@
             scroll-margin-top: 110px;
         }
 
-        .program-card img {
+        .program-card > img {
             width: 100%;
             height: 270px;
             object-fit: cover;
@@ -161,11 +167,19 @@
         }
 
         .program-number {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
             color: #D9232A;
             font-weight: 900;
             font-size: 13px;
             letter-spacing: 1px;
+        }
+
+        .program-number img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
         }
 
         .program-card h3 {
@@ -235,7 +249,7 @@
         }
 
         .join-section {
-            padding: 75px 7%;
+            padding: var(--section-space) var(--layout-gutter);
             text-align: center;
             color: white;
             background: #171717;
@@ -335,10 +349,14 @@
             }
 
             .section {
-                padding: 55px 6%;
+                padding: var(--section-space-mobile) var(--layout-gutter);
             }
 
-            .program-card img {
+            .join-section {
+                padding: var(--section-space-mobile) var(--layout-gutter);
+            }
+
+            .program-card > img {
                 height: 230px;
             }
 
@@ -354,6 +372,7 @@
     <div id="site-header"></div>
     <div class="uganda-stripe"></div>
 
+    <main id="main-content" tabindex="-1">
     <!-- HERO -->
     <section class="program-hero">
         <div class="hero-content">
@@ -415,10 +434,13 @@
                     src="assets/dance1.jpg"
                     alt="Young people participating in dance"
                     loading="lazy"
-                >
+                 decoding="async">
 
                 <div class="program-card-content">
-                    <span class="program-number">PROGRAMME 01</span>
+                    <span class="program-number">
+                        <img src="assets/dancing-icon.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                        PROGRAMME 01
+                    </span>
                     <h3>Dance and Cultural Expression</h3>
 
                     <p>
@@ -445,7 +467,7 @@
                     src="assets/Acrobatics performance.jpg"
                     alt="Acrobatics performance"
                     loading="lazy"
-                >
+                 decoding="async">
 
                 <div class="program-card-content">
                     <span class="program-number">PROGRAMME 02</span>
@@ -475,7 +497,7 @@
                     src="assets/band.jpg"
                     alt="Community music band"
                     loading="lazy"
-                >
+                 decoding="async">
 
                 <div class="program-card-content">
                     <span class="program-number">PROGRAMME 03</span>
@@ -504,7 +526,7 @@
                     src="assets/Scout.jpg"
                     alt="Scouting and youth activities"
                     loading="lazy"
-                >
+                 decoding="async">
 
                 <div class="program-card-content">
                     <span class="program-number">PROGRAMME 04</span>
@@ -540,7 +562,7 @@
                     src="assets/our-story.jpg"
                     alt="All Eyes on Us Uganda community activities"
                     loading="lazy"
-                >
+                 decoding="async">
             </div>
 
             <div>
@@ -588,6 +610,8 @@
             Support Our Work
         </a>
     </section>
+
+    </main>
 
     <!-- FOOTER -->
     <footer class="site-footer">

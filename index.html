@@ -8,16 +8,19 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:title" content="All Eyes on Us Uganda | Kalleous Organization Ltd.">
-  <meta property="og:description" content="Empowering vulnerable children and young people through dance, acrobatics, music, cultural expression and talent development.">
+  <meta property="og:description" content="All Eyes on Us Uganda empowers vulnerable children and young people through dance, acrobatics, music, cultural expression and talent development.">
   <meta property="og:image" content="assets/logo.png">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="All Eyes on Us Uganda | Kalleous Organization Ltd.">
+  <meta name="twitter:description" content="All Eyes on Us Uganda empowers vulnerable children and young people through dance, acrobatics, music, cultural expression and talent development.">
 
   <title>All Eyes on Us Uganda | Kalleous Organization Ltd.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="header.css">
@@ -63,7 +66,7 @@
     }
 
     .container {
-      width: min(1200px, 92%);
+      width: min(var(--container), 92%);
       margin: auto;
     }
 
@@ -76,8 +79,7 @@
       align-items: center;
       overflow: hidden;
       isolation: isolate;
-      background: #080808 url("assets/breakfast.jpg") center 100% / cover no-repeat;
-      border-bottom: 7px solid var(--yellow);
+      
     }
 
     .hero-video {
@@ -151,7 +153,7 @@
       color: var(--yellow);
     }
 
-    .hero-description {
+    .hero .hero-description {
       color: #eee;
       font-size: 16px;
       line-height: 1.75;
@@ -401,6 +403,228 @@
       margin-bottom: 25px;
     }
 
+    /* OUR JOURNEY AND PARTNER ACTIVITIES */
+
+    .community-history-section {
+      padding: 75px 0;
+      background: #f7f7f7;
+      border-top: 3px solid var(--yellow);
+    }
+
+    .community-history-section .section-kicker {
+      color: var(--red);
+    }
+
+    .community-history-section h2 {
+      margin: 12px 0;
+      color: #111;
+      font-size: clamp(30px, 4vw, 45px);
+    }
+
+    .community-history-intro {
+      max-width: 850px;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .community-history-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .community-history-card {
+      min-height: 230px;
+      padding: 28px;
+      background: #ffffff;
+      border: 1px solid #e3e3e3;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .06);
+    }
+
+    .community-history-meta {
+      color: #a00000;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .community-history-card h3 {
+      margin: 10px 0;
+      color: #111;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    .community-history-card p {
+      margin: 0;
+      color: #444;
+      line-height: 1.75;
+    }
+
+    .community-history-card p + p {
+      margin-top: 12px;
+    }
+
+    .community-partner-card {
+      display: grid;
+      grid-template-columns: minmax(110px, 150px) minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+      border-left: 5px solid var(--red);
+    }
+
+    .community-partner-card img {
+      display: block;
+      width: 100%;
+      max-width: 150px;
+      height: auto;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .community-scout-logos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .community-scout-logos img {
+      display: block;
+      width: 100%;
+      height: 76px;
+      object-fit: contain;
+    }
+
+    /* NEWS & EVENTS */
+
+    .news-section {
+      padding: 75px 0;
+      background: #ffffff;
+      border-top: 3px solid var(--yellow);
+    }
+
+    .news-section .section-kicker {
+      color: var(--red);
+    }
+
+    .news-section h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      margin: 10px 0;
+    }
+
+    .news-intro {
+      max-width: 760px;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      overflow: hidden;
+      margin-top: 30px;
+      background: #ffffff;
+      border: 1px solid #e3e3e3;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+    }
+
+    .event-card > img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      background: #111111;
+    }
+
+    .event-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    .event-label {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 30px;
+      background: var(--yellow);
+      color: #111;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .event-card h3 {
+      margin: 16px 0 8px;
+      color: #111;
+      font-size: clamp(25px, 3.5vw, 36px);
+      line-height: 1.2;
+    }
+
+    .event-date,
+    .event-location {
+      margin: 0 0 12px;
+      color: #333;
+      font-weight: 800;
+    }
+
+    .event-card-content > p:not(.event-location) {
+      color: #444;
+      line-height: 1.7;
+    }
+
+    .event-card .button {
+      margin-top: 6px;
+    }
+
+    .event-website {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      margin: 18px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid #e3e3e3;
+    }
+
+    .event-website-qr {
+      flex: 0 0 112px;
+    }
+
+    .event-website-qr img {
+      display: block;
+      width: 112px;
+      height: 112px;
+      padding: 5px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .event-website-copy {
+      min-width: 0;
+    }
+
+    .event-website-copy p {
+      margin: 0 0 7px;
+      color: #444;
+      font-weight: 800;
+    }
+
+    .event-website-copy a {
+      color: #a00000;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
     /* PARTNERSHIP BANNER */
 
     .partner-section {
@@ -641,12 +865,20 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .community-history-grid {
+        grid-template-columns: 1fr;
+      }
+
       .partner-layout {
         display: block;
       }
 
       .partner-actions {
         margin-top: 20px;
+      }
+
+      .event-card {
+        grid-template-columns: 1fr;
       }
 
       .gallery-grid {
@@ -689,7 +921,7 @@
         font-size: clamp(29px, 8vw, 38px);
       }
 
-      .hero-description {
+      .hero .hero-description {
         font-size: 14px;
       }
 
@@ -711,6 +943,19 @@
 
       .impact-grid {
         grid-template-columns: 1fr;
+      }
+
+      .community-history-card {
+        padding: 22px;
+      }
+
+      .community-partner-card {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .community-partner-card img {
+        max-width: 90px;
       }
 
       .gallery-grid {
@@ -773,7 +1018,7 @@
 
   <div id="site-header"></div>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <!-- HERO VIDEO SECTION -->
     <section class="hero">
@@ -843,31 +1088,31 @@
         <div class="programme-grid">
 
           <a href="program.html#dance" class="programme-card">
-            <img src="assets/gallery/Dance4.jpg" alt="Dance programme">
+            <img src="assets/gallery/Dance4.jpg" alt="Dance programme" loading="lazy" decoding="async">
             <h3>Dance</h3>
             <p>Expression, confidence and creativity.</p>
           </a>
 
           <a href="program.html#acrobatics" class="programme-card">
-            <img src="assets/Acrobatics performance.jpg" alt="Acrobatics programme">
+            <img src="assets/Acrobatics performance.jpg" alt="Acrobatics programme" loading="lazy" decoding="async">
             <h3>Acrobatics</h3>
             <p>Strength, discipline and teamwork.</p>
           </a>
 
           <a href="program.html#band" class="programme-card">
-            <img src="assets/band.jpg" alt="Brass band and music">
+            <img src="assets/band.jpg" alt="Brass band and music" loading="lazy" decoding="async">
             <h3>Brass Band</h3>
             <p>Music, learning and performance.</p>
           </a>
 
           <a href="program.html#scouting" class="programme-card">
-            <img src="assets/Scout.jpg" alt="Scouting programme">
+            <img src="assets/Scout.jpg" alt="Scouting programme" loading="lazy" decoding="async">
             <h3>Scouting</h3>
             <p>Leadership and community service.</p>
           </a>
 
           <a href="program.html#education" class="programme-card">
-            <img src="assets/our-story.jpg" alt="Children learning together">
+            <img src="assets/our-story.jpg" alt="Children learning together" loading="lazy" decoding="async">
             <h3>Education Support</h3>
             <p>Learning and personal development.</p>
           </a>
@@ -953,7 +1198,7 @@
               alt="Children participating in activities"
               class="card-background"
               loading="lazy"
-            >
+             decoding="async">
 
             <div class="card-overlay"></div>
 
@@ -972,7 +1217,7 @@
               alt="Young people performing"
               class="card-background"
               loading="lazy"
-            >
+             decoding="async">
 
             <div class="card-overlay"></div>
 
@@ -991,7 +1236,7 @@
               alt="Community and scouting activities"
               class="card-background"
               loading="lazy"
-            >
+             decoding="async">
 
             <div class="card-overlay"></div>
 
@@ -1010,7 +1255,7 @@
               alt="Young people developing their talents"
               class="card-background"
               loading="lazy"
-            >
+             decoding="async">
 
             <div class="card-overlay"></div>
 
@@ -1026,14 +1271,180 @@
         </div>
 
         <div class="impact-note">
-          Our verified impact figures and participant stories will be
-          published as they are confirmed. We only share identifiable
-          photographs and stories with appropriate consent.
+          Verified impact figures and participant stories are not yet
+          published on this site. We share them only after verification
+          and appropriate consent.
         </div>
 
         <a href="impact.html" class="button button-yellow">
           Discover Our Impact →
         </a>
+
+      </div>
+    </section>
+
+    <!-- OUR JOURNEY AND PARTNER ACTIVITIES -->
+    <section
+      class="community-history-section"
+      aria-labelledby="community-history-heading"
+    >
+      <div class="container">
+
+        <p class="section-kicker">OUR JOURNEY &amp; PARTNERSHIPS</p>
+
+        <h2 id="community-history-heading">Growing Through Creativity and Community.</h2>
+
+        <p class="community-history-intro">
+          Established in 2016, All Eyes on Us Uganda creates opportunities
+          for children and young people through creative programmes and
+          community partnerships.
+        </p>
+
+        <div class="community-history-grid">
+
+          <article class="community-history-card">
+            <span class="community-history-meta">Established in 2016</span>
+            <h3>Developing Talent and Opportunity</h3>
+            <p>
+              Since our establishment, we have supported children and young
+              people through dance, acrobatics, music, cultural expression,
+              scouting and education support—helping them build skills,
+              confidence and take part in community life.
+            </p>
+          </article>
+
+          <article class="community-history-card community-partner-card">
+            <img
+              src="assets/uwocaso.png"
+              alt="UWOCASO logo"
+              loading="lazy"
+              decoding="async"
+            >
+            <div>
+              <span class="community-history-meta">Partner activity · Five editions</span>
+              <h3>UWOCASO Annual Public Dance Workout</h3>
+              <p>
+                We have participated in five editions of UWOCASO’s annual
+                public dance workout, using dance to raise breast cancer
+                awareness and encourage routine screening and early detection.
+              </p>
+            </div>
+          </article>
+
+          <article class="community-history-card">
+            <span class="community-history-meta">Scouting partnerships</span>
+            <div class="community-scout-logos">
+              <img src="assets/scout-logo.png" alt="Makindye Scouts logo" loading="lazy" decoding="async">
+              <img src="assets/westscoutsuganda.png" alt="West Scouts Uganda logo" loading="lazy" decoding="async">
+              <img src="assets/one-scout-uganda.png" alt="One Scouts Uganda logo" loading="lazy" decoding="async">
+            </div>
+            <h3>Promoting the Spirit of Scouting</h3>
+            <p>
+              Through camps and campaigns with Makindye Scouts, West Scouts
+              Uganda and One Scouts Uganda, we promote the spirit and value
+              of scouting in Uganda.
+            </p>
+          </article>
+
+          <article class="community-history-card community-partner-card">
+            <img
+              src="assets/jardevtech.jpg"
+              alt="JardevTech logo"
+              loading="lazy"
+              decoding="async"
+            >
+            <div>
+              <span class="community-history-meta">Digital partnership</span>
+              <h3>JardevTech</h3>
+              <p>
+                Together with JardevTech, we have built websites to help
+                other NGOs establish an online presence.
+              </p>
+            </div>
+          </article>
+
+          <article class="community-history-card community-partner-card">
+            <img
+              src="assets/wmf.png"
+              alt="Wembley Mo Foundation logo"
+              loading="lazy"
+              decoding="async"
+            >
+            <div>
+              <span class="community-history-meta">Community partnership</span>
+              <h3>Wembley Mo Foundation</h3>
+              <p>
+                Together with Wembley Mo Foundation, we support children
+                and young people in underserved communities.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <a href="people.html" class="button button-yellow">
+          Read Our Story →
+        </a>
+
+      </div>
+    </section>
+
+    <!-- NEWS & EVENTS -->
+    <section class="news-section" id="news-events" aria-labelledby="news-events-heading">
+      <div class="container">
+
+        <p class="section-kicker">NEWS &amp; EVENTS</p>
+
+        <h2 id="news-events-heading">Updates From Our Community</h2>
+
+        <p class="news-intro">
+          Featured news and events from our programmes and community activities.
+        </p>
+
+        <article class="event-card">
+          <img
+            src="assets/scouts-camp-2026-poster.jpg"
+            alt="End of Year Camp poster, December 4 to 9, 2026, at Bugiri Youths Retreat Centre in Kawuku-Entebbe"
+            loading="lazy"
+            decoding="async"
+          >
+
+          <div class="event-card-content">
+            <span class="event-label">Featured Event</span>
+            <h3>End-of-Year Scouts Camp</h3>
+            <p class="event-date">Dates: December 4 to 9, 2026</p>
+            <p class="event-location">
+              Venue: Bugiri Youths Retreat Centre Camping Site, Kawuku-Entebbe
+            </p>
+            <p>
+              For more information, call 0764 586681.
+            </p>
+            <a href="tel:+256764586681" class="button button-yellow">
+              Call About the Camp →
+            </a>
+
+            <figure class="event-website">
+              <a
+                href="https://www.alleyesonusuganda.com"
+                class="event-website-qr"
+                aria-label="Visit the All Eyes on Us Uganda website"
+              >
+                <img
+                  src="assets/alleyesonusuganda-website-qr.png"
+                  alt="QR code linking to www.alleyesonusuganda.com"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <figcaption class="event-website-copy">
+                <p>Scan or click to visit our website</p>
+                <a href="https://www.alleyesonusuganda.com">
+                  www.alleyesonusuganda.com
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
 
       </div>
     </section>
@@ -1080,10 +1491,10 @@
         </p>
 
         <div class="gallery-grid">
-          <img src="assets/gallery/band10.jpg" alt="Music and band activities" loading="lazy">
-          <img src="assets/gallery/Dance1.jpg" alt="Dance activities" loading="lazy">
-          <img src="assets/gallery/acrobatics10.jpg" alt="Acrobatics activities" loading="lazy">
-          <img src="assets/gallery/scouting5.jpg" alt="Scouting activities" loading="lazy">
+          <img src="assets/gallery/band10.jpg" alt="Music and band activities" loading="lazy" decoding="async">
+          <img src="assets/gallery/Dance1.jpg" alt="Dance activities" loading="lazy" decoding="async">
+          <img src="assets/gallery/acrobatics10.jpg" alt="Acrobatics activities" loading="lazy" decoding="async">
+          <img src="assets/gallery/scouting5.jpg" alt="Scouting activities" loading="lazy" decoding="async">
         </div>
 
         <a href="gallery.html" class="button button-yellow">
@@ -1115,7 +1526,7 @@
             rel="noopener noreferrer"
             aria-label="Follow us on Facebook"
           >
-            <img src="assets/facebook.png" alt="Facebook">
+            <img src="assets/facebook.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span>Facebook</span>
           </a>
 
@@ -1126,7 +1537,7 @@
             rel="noopener noreferrer"
             aria-label="Subscribe on YouTube"
           >
-            <img src="assets/YouTube.png" alt="YouTube">
+            <img src="assets/youtube.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span>YouTube</span>
           </a>
 
@@ -1137,7 +1548,7 @@
             rel="noopener noreferrer"
             aria-label="Follow us on Instagram"
           >
-            <img src="assets/instagram.png" alt="Instagram">
+            <img src="assets/instagram.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span>Instagram</span>
           </a>
 
@@ -1148,7 +1559,7 @@
             rel="noopener noreferrer"
             aria-label="Follow us on TikTok"
           >
-            <img src="assets/tiktok.png" alt="TikTok">
+            <img src="assets/tiktok.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <span>TikTok</span>
           </a>
 
@@ -1242,17 +1653,17 @@
 
       <div class="footer-sponsor-logos">
 
-        <img src="assets/scout-logo.png" alt="Makindye Scouts" title="Makindye Scouts" loading="lazy">
+        <img src="assets/scout-logo.png" alt="Makindye Scouts" title="Makindye Scouts" loading="lazy" decoding="async">
 
-        <img src="assets/jardevtech.jpg" alt="JardevTech" title="JardevTech" loading="lazy">
+        <img src="assets/jardevtech.jpg" alt="JardevTech" title="JardevTech" loading="lazy" decoding="async">
 
-        <img src="assets/uwocaso.png" alt="UWOCASO" title="UWOCASO" loading="lazy">
+        <img src="assets/uwocaso.png" alt="UWOCASO" title="UWOCASO" loading="lazy" decoding="async">
 
-        <img src="assets/wmf.png" alt="WMF" title="WMF" loading="lazy">
+        <img src="assets/wmf.png" alt="WMF" title="WMF" loading="lazy" decoding="async">
 
-        <img src="assets/westscoutsuganda.png" alt="West Scouts Uganda" title="West Scouts Uganda" loading="lazy">
+        <img src="assets/westscoutsuganda.png" alt="West Scouts Uganda" title="West Scouts Uganda" loading="lazy" decoding="async">
 
-        <img src="assets/one-scout-uganda.png" alt="One Scouts Uganda" title="One Scouts Uganda" loading="lazy">
+        <img src="assets/one-scout-uganda.png" alt="One Scouts Uganda" title="One Scouts Uganda" loading="lazy" decoding="async">
 
       </div>
 

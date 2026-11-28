@@ -1,807 +1,1057 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery | All Eyes on Us Uganda</title>
-    <meta name="description" content="Explore photographs and videos of dance, acrobatics, music, scouting and community activities at All Eyes on Us Uganda.">
-
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="header.css">
-    <script src="header.js" defer></script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'DM Sans', sans-serif;
-            color: #222;
-            background: #fff;
-            line-height: 1.7;
-        }
-
-        body.viewer-open {
-            overflow: hidden;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        .uganda-stripe {
-            height: 7px;
-            background: linear-gradient(
-                to right,
-                #000 0 33.33%,
-                #FCDC04 33.33% 66.66%,
-                #D9232A 66.66% 100%
-            );
-        }
-
-        /* HERO */
-
-        .gallery-hero {
-            min-height: 390px;
-            padding: 80px 7%;
-            display: flex;
-            align-items: center;
-            color: white;
-            background:
-                linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.55)),
-                url("assets/gallery/our-story9.jpg") center/cover no-repeat;
-        }
-
-        .hero-content {
-            max-width: 750px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            padding: 7px 15px;
-            background: #FCDC04;
-            color: #111;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .gallery-hero h1 {
-            font-size: clamp(38px, 6vw, 65px);
-            line-height: 1.1;
-            margin: 22px 0;
-            font-weight: 900;
-        }
-
-        .gallery-hero p {
-            max-width: 650px;
-            color: #eee;
-            font-size: 17px;
-        }
-
-        .section {
-            padding: 70px 7%;
-        }
-
-        .gallery-section {
-            background: #f8f8f8;
-        }
-
-        .section-heading {
-            max-width: 760px;
-            margin: 0 auto 35px;
-            text-align: center;
-        }
-
-        .section-heading span {
-            color: #D9232A;
-            font-size: 13px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .section-heading h2 {
-            font-size: clamp(29px, 4vw, 42px);
-            line-height: 1.2;
-            color: #171717;
-            margin: 12px 0;
-        }
-
-        .section-heading p {
-            color: #666;
-        }
-
-        /* FILTERS */
-
-        .filters {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 0 auto 35px;
-        }
-
-        .filter-btn {
-            border: 1px solid #ddd;
-            background: white;
-            color: #333;
-            padding: 10px 19px;
-            border-radius: 30px;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: .25s;
-        }
-
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: #FCDC04;
-            color: #111;
-            border-color: #FCDC04;
-        }
-
-        /* GALLERY GRID */
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-            max-width: 1200px;
-            margin: auto;
-            align-items: start;
-        }
-
-        .gallery-item {
-            position: relative;
-            height: 280px;
-            overflow: hidden;
-            border-radius: 13px;
-            background: #222;
-            box-shadow: 0 8px 22px rgba(0,0,0,.08);
-            cursor: pointer;
-            padding: 0;
-            border: 0;
-            text-align: left;
-            font-family: inherit;
-        }
-
-        .gallery-item.hidden {
-            display: none;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform .4s;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.06);
-        }
-
-        .gallery-item:focus-visible {
-            outline: 4px solid #D9232A;
-            outline-offset: 4px;
-        }
-
-        .gallery-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 35px 18px 18px;
-            color: white;
-            background: linear-gradient(transparent, rgba(0,0,0,.85));
-            pointer-events: none;
-        }
-
-        .gallery-caption h3 {
-            margin: 0;
-            font-size: 18px;
-        }
-
-        .gallery-caption p {
-            margin: 3px 0 0;
-            color: #eee;
-            font-size: 12px;
-        }
-
-        .tap-hint {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            padding: 6px 10px;
-            border-radius: 20px;
-            color: #fff;
-            background: rgba(0,0,0,.65);
-            font-size: 11px;
-            font-weight: 800;
-            pointer-events: none;
-        }
-
-        /* VIDEO GALLERY ITEMS */
-
-        .video-gallery-item {
-            height: auto;
-            cursor: default;
-            background: #080808;
-            display: block;
-        }
-
-        .youtube-video {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            background: #000;
-        }
-
-        .youtube-video video {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            background: #000;
-        }
-
-        .video-label {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            z-index: 2;
-            padding: 6px 11px;
-            border-radius: 20px;
-            color: #111;
-            background: #FCDC04;
-            font-size: 11px;
-            font-weight: 900;
-            pointer-events: none;
-        }
-
-        .video-gallery-item .gallery-caption {
-            position: relative;
-            min-height: 70px;
-            padding: 12px 16px;
-            color: #fff;
-            background: #111;
-        }
-
-        .video-gallery-item .gallery-caption h3 {
-            font-size: 16px;
-        }
-
-        .video-gallery-item .gallery-caption p {
-            margin: 2px 0 0;
-            font-size: 12px;
-            line-height: 1.4;
-            color: #ddd;
-        }
-
-        .gallery-note {
-            max-width: 900px;
-            margin: 40px auto 0;
-            text-align: center;
-            color: #666;
-            font-size: 13px;
-        }
-
-        /* FULL-SCREEN IMAGE VIEWER */
-
-        .image-viewer {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            width: 100%;
-            height: 100%;
-            height: 100dvh;
-            background: rgba(0,0,0,.97);
-            color: white;
-            align-items: center;
-            justify-content: center;
-            padding: 65px 75px 80px;
-        }
-
-        .image-viewer.open {
-            display: flex;
-        }
-
-        .viewer-image {
-            display: block;
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-
-        .viewer-close,
-        .viewer-prev,
-        .viewer-next {
-            position: absolute;
-            display: grid;
-            place-items: center;
-            border: none;
-            border-radius: 50%;
-            color: white;
-            background: rgba(255,255,255,.15);
-            cursor: pointer;
-            z-index: 2;
-            transition: .2s;
-        }
-
-        .viewer-close:hover,
-        .viewer-prev:hover,
-        .viewer-next:hover {
-            background: #D9232A;
-        }
-
-        .viewer-close {
-            top: 18px;
-            right: 20px;
-            width: 48px;
-            height: 48px;
-            font-size: 30px;
-        }
-
-        .viewer-prev,
-        .viewer-next {
-            top: 50%;
-            transform: translateY(-50%);
-            width: 52px;
-            height: 52px;
-            font-size: 28px;
-        }
-
-        .viewer-prev {
-            left: 15px;
-        }
-
-        .viewer-next {
-            right: 15px;
-        }
-
-        .viewer-caption {
-            position: absolute;
-            left: 15px;
-            right: 15px;
-            bottom: 18px;
-            text-align: center;
-            color: #fff;
-            font-size: 14px;
-        }
-
-        .viewer-caption strong {
-            display: block;
-            font-size: 17px;
-        }
-
-        .viewer-caption span {
-            color: #ccc;
-            font-size: 12px;
-        }
-
-        /* CALL TO ACTION */
-
-        .cta-section {
-            padding: 70px 7%;
-            text-align: center;
-            color: white;
-            background: #171717;
-        }
-
-        .cta-section h2 {
-            font-size: clamp(29px, 4vw, 42px);
-            margin: 0 0 15px;
-        }
-
-        .cta-section p {
-            max-width: 700px;
-            margin: 0 auto 25px;
-            color: #ddd;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 14px 24px;
-            margin: 6px;
-            border-radius: 7px;
-            background: #FCDC04;
-            color: #111;
-            font-weight: 900;
-            transition: .25s;
-        }
-
-        .button:hover {
-            background: white;
-            transform: translateY(-2px);
-        }
-
-        .button.red {
-            background: #D9232A;
-            color: white;
-        }
-
-        .button.red:hover {
-            background: #a90008;
-        }
-
-        /* FOOTER */
-
-        .site-footer {
-            background: #090909;
-            color: white;
-            padding: 45px 7% 20px;
-        }
-
-        .footer-content {
-            max-width: 1150px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 35px;
-        }
-
-        .site-footer h3 {
-            color: #FCDC04;
-            margin-top: 0;
-        }
-
-        .site-footer p,
-        .site-footer a {
-            color: #ccc;
-            font-size: 14px;
-        }
-
-        .site-footer a:hover {
-            color: #FCDC04;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .copyright {
-            max-width: 1150px;
-            margin: 30px auto 0;
-            padding-top: 18px;
-            border-top: 1px solid #333;
-            text-align: center;
-            color: #aaa;
-            font-size: 12px;
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media (max-width: 850px) {
-            .gallery-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .image-viewer {
-                padding: 65px 55px 85px;
-            }
-        }
-
-        @media (max-width: 550px) {
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery-hero {
-                min-height: 330px;
-                padding: 60px 6%;
-            }
-
-            .section {
-                padding: 50px 6%;
-            }
-
-            .gallery-item:not(.video-gallery-item) {
-                height: 260px;
-            }
-
-            .footer-content {
-                grid-template-columns: 1fr;
-            }
-
-            .image-viewer {
-                padding: 65px 10px 85px;
-            }
-
-            .viewer-prev,
-            .viewer-next {
-                width: 42px;
-                height: 42px;
-                font-size: 23px;
-                background: rgba(0,0,0,.55);
-            }
-
-            .viewer-prev {
-                left: 8px;
-            }
-
-            .viewer-next {
-                right: 8px;
-            }
-
-            .viewer-close {
-                top: 12px;
-                right: 12px;
-                width: 43px;
-                height: 43px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore photos and videos of All Eyes on Us Uganda, including National Cleaning Day activities.">
+  <meta property="og:title" content="Gallery | All Eyes on Us Uganda">
+  <meta property="og:description" content="Explore photos and videos of All Eyes on Us Uganda, including National Cleaning Day activities.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gallery | All Eyes on Us Uganda">
+  <meta name="twitter:description" content="Explore photos and videos of All Eyes on Us Uganda, including National Cleaning Day activities.">
+  <title>Gallery | All Eyes on Us Uganda</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="header.css">
+
+  <style>
+    :root {
+      --yellow: #FCDC04;
+      --red: #D9232A;
+      --black: #080808;
+      --surface: #151515;
+      --muted: #aaa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: #fff;
+      font-family: var(--font-body);
+    }
+
+    .gallery-hero {
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+      background:
+        linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.88)),
+        url("assets/gallery/our-story9.jpg") center/cover;
+    }
+
+    .gallery-hero h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      margin: 0 0 15px;
+      text-transform: uppercase;
+    }
+
+    .gallery-hero h1 span {
+      color: var(--yellow);
+    }
+
+    .gallery-hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #ddd;
+      line-height: 1.7;
+    }
+
+    .gallery-container {
+      width: min(var(--container), 92%);
+      margin: auto;
+      padding: 65px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading small {
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 40px);
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .featured-event {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 65px;
+      border: 1px solid #292929;
+    }
+
+    .featured-event img {
+      width: 100%;
+      height: 100%;
+      min-height: 330px;
+      object-fit: cover;
+    }
+
+    .event-content {
+      padding: 35px;
+      align-self: center;
+    }
+
+    .event-label {
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .event-content h2 {
+      font-size: 32px;
+      margin: 14px 0;
+    }
+
+    .event-content p {
+      color: #ccc;
+      line-height: 1.8;
+    }
+
+    .event-content a,
+    .gallery-cta a {
+      display: inline-block;
+      background: var(--yellow);
+      color: #080808;
+      padding: 13px 22px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      margin-top: 12px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0 30px;
+    }
+
+    .filter-btn {
+      border: 1px solid #444;
+      background: #171717;
+      color: #fff;
+      padding: 11px 19px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--yellow);
+      color: #000;
+      border-color: var(--yellow);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #222;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+
+    .gallery-item img,
+    .gallery-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+
+    .gallery-item:hover img,
+    .gallery-item:hover video {
+      transform: scale(1.07);
+    }
+
+    .gallery-item::after {
+      content: "VIEW MEDIA";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,.35);
+      color: var(--yellow);
+      font-weight: bold;
+      letter-spacing: 2px;
+      opacity: 0;
+      transition: .3s;
+      pointer-events: none;
+    }
+
+    .gallery-item[data-type="video"]::after {
+      content: "PLAY VIDEO";
+    }
+
+    .gallery-item:hover::after,
+    .gallery-item:focus-visible::after {
+      opacity: 1;
+    }
+
+    .video-play-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 2px solid var(--yellow);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .78);
+      color: var(--yellow);
+      font-size: 24px;
+      pointer-events: none;
+      transition: background .25s, color .25s, transform .25s;
+    }
+
+    .gallery-item:hover .video-play-indicator,
+    .gallery-item:focus-visible .video-play-indicator {
+      background: var(--yellow);
+      color: #080808;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .media-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 2;
+      background: var(--red);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      pointer-events: none;
+    }
+
+    .gallery-item.hidden {
+      display: none;
+    }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(0,0,0,.96);
+    }
+
+    .viewer.open {
+      display: flex;
+    }
+
+    .viewer-panel {
+      width: calc(100% - 100px);
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .viewer-content {
+      max-height: 75vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .viewer-content img,
+    .viewer-content video {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+    }
+
+    .viewer-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      width: 100%;
+      color: #ddd;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .viewer-counter {
+      flex: 0 0 auto;
+      color: var(--yellow);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .viewer-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      color: white;
+      font-size: 38px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .viewer-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 1;
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      transform: translateY(-50%);
+      border: 1px solid #777;
+      border-radius: 50%;
+      background: rgba(25, 25, 25, .9);
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .viewer-nav:hover,
+    .viewer-nav:focus-visible {
+      border-color: var(--yellow);
+      background: var(--yellow);
+      color: #080808;
+    }
+
+    .viewer-nav:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .viewer-previous {
+      left: 20px;
+    }
+
+    .viewer-next {
+      right: 20px;
+    }
+
+    .gallery-cta {
+      background: linear-gradient(120deg, #171717, #292929);
+      text-align: center;
+      padding: 55px 20px;
+      border-top: 3px solid var(--yellow);
+    }
+
+    .gallery-cta h2 {
+      font-size: 32px;
+    }
+
+    .gallery-cta p {
+      color: #ccc;
+    }
+
+    @media(max-width: 800px) {
+      .featured-event {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-event img {
+        min-height: 240px;
+        max-height: 330px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-item {
+        height: 230px;
+      }
+    }
+
+    @media(max-width: 520px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .viewer {
+        padding: 20px 12px;
+      }
+
+      .viewer-content {
+        max-height: 68vh;
+      }
+
+      .viewer-content img,
+      .viewer-content video {
+        max-height: 68vh;
+      }
+
+      .viewer-panel {
+        width: calc(100% - 76px);
+      }
+
+      .viewer-caption {
+        font-size: 12px;
+      }
+
+      .viewer-nav {
+        width: 42px;
+        height: 42px;
+        font-size: 26px;
+      }
+
+      .viewer-previous {
+        left: 8px;
+      }
+
+      .viewer-next {
+        right: 8px;
+      }
+
+      .gallery-item {
+        height: 270px;
+      }
+
+      .event-content {
+        padding: 25px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <div id="site-header"></div>
-    <div class="uganda-stripe"></div>
+  <!-- Shared website header -->
+  <div id="site-header"></div>
 
-    <!-- HERO -->
-    <section class="gallery-hero">
-        <div class="hero-content">
-            <span class="eyebrow">Moments That Matter</span>
-            <h1>Our Gallery</h1>
-            <p>
-                Every photograph and video tells a story of creativity,
-                participation, teamwork and the experiences
-                that bring our community together.
-            </p>
+  <main id="main-content" tabindex="-1">
+
+  <!-- Hero -->
+  <section class="gallery-hero">
+    <div>
+      <h1>Our <span>Gallery</span></h1>
+      <p>
+        Every picture tells a story. Explore our journey through creativity,
+        talent, community service and positive change across Uganda.
+      </p>
+    </div>
+  </section>
+
+  <div class="gallery-container">
+
+    <!-- National Cleaning Day feature -->
+    <section>
+      <div class="section-heading">
+        <small>Our community work</small>
+        <h2>National Cleaning Day</h2>
+        <p>Our members taking action for a cleaner, healthier Uganda.</p>
+      </div>
+
+      <div class="featured-event">
+        <img
+          src="assets/gallery/national-cleaning-day/cleaning-01.jpg"
+          alt="All Eyes on Us Uganda members during National Cleaning Day"
+        >
+
+        <div class="event-content">
+          <span class="event-label">COMMUNITY ACTION • UGANDA</span>
+          <h2>United for a Cleaner Uganda</h2>
+          <p>
+            Our All Eyes on Us Uganda members joined community efforts
+            to promote cleanliness, environmental responsibility and
+            teamwork.
+          </p>
+          <p>
+            Through community cleaning activities, we encourage young
+            people to take responsibility for their surroundings and
+            contribute to a healthier environment.
+          </p>
+          <a href="#gallery">Explore the event</a>
         </div>
+      </div>
     </section>
 
-    <!-- GALLERY -->
-    <section class="section gallery-section">
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="section-heading">
+        <small>Moments worth remembering</small>
+        <h2>Explore Our Activities</h2>
+        <p>Photos and videos from our programmes, events and community work.</p>
+      </div>
 
-        <div class="section-heading">
-            <span>Explore Our Activities</span>
-            <h2>Stories Through Photos &amp; Videos</h2>
-            <p>Watch our videos directly or tap any photograph to view it across your full screen.</p>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Media</button>
+        <button class="filter-btn" data-filter="photo">Photos</button>
+        <button class="filter-btn" data-filter="video">Videos</button>
+        <button class="filter-btn" data-filter="cleaning">National Cleaning Day</button>
+        <button class="filter-btn" data-filter="dance">Dance</button>
+        <button class="filter-btn" data-filter="acrobatics">Acrobatics</button>
+        <button class="filter-btn" data-filter="community">Community</button>
+      </div>
+
+      <div class="gallery-grid">
+
+        <!-- NATIONAL CLEANING DAY -->
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/cleaning-01.jpg" alt="National Cleaning Day activity 1" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/cleaning-02.jpg" alt="National Cleaning Day activity 2" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community3.jpg" alt="National Cleaning Day community activity 3" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community4.jpg" alt="National Cleaning Day community activity 4" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community5.jpg" alt="National Cleaning Day community activity 5" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community6.jpg" alt="National Cleaning Day community activity 6" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community7.jpg" alt="National Cleaning Day community activity 7" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community8.jpg" alt="National Cleaning Day community activity 8" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community9.jpg" alt="National Cleaning Day community activity 9" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community10.jpg" alt="National Cleaning Day community activity 10" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/cleaning-11.jpg" alt="National Cleaning Day activity 11" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community12.jpg" alt="National Cleaning Day community activity 12" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community13.jpg" alt="National Cleaning Day community activity 13" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
+        </div>
+        <div class="gallery-item" data-type="photo" data-category="cleaning">
+          <img src="assets/gallery/national-cleaning-day/community14.jpg" alt="National Cleaning Day community activity 14" loading="lazy" decoding="async">
+          <span class="media-tag">CLEANING DAY</span>
         </div>
 
-        <div class="filters" aria-label="Filter gallery media">
-            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Media</button>
-            <button class="filter-btn" type="button" data-filter="video" aria-pressed="false">Videos</button>
-            <button class="filter-btn" type="button" data-filter="dance" aria-pressed="false">Dance</button>
-            <button class="filter-btn" type="button" data-filter="acrobatics" aria-pressed="false">Acrobatics</button>
-            <button class="filter-btn" type="button" data-filter="music" aria-pressed="false">Music &amp; Band</button>
-            <button class="filter-btn" type="button" data-filter="scouting" aria-pressed="false">Scouting</button>
-            <button class="filter-btn" type="button" data-filter="community" aria-pressed="false">Community &amp; Our Story</button>
-            <button class="filter-btn" type="button" data-filter="arts" aria-pressed="false">Arts &amp; Crafts</button>
-            <button class="filter-btn" type="button" data-filter="people" aria-pressed="false">Founders &amp; Mentors</button>
+        <div class="gallery-item" data-type="video" data-category="cleaning">
+          <video muted playsinline preload="none">
+            <source src="assets/gallery/national-cleaning-day/cleaning-01.mp4" type="video/mp4">
+          </video>
+          <span class="media-tag">CLEANING DAY VIDEO</span>
+        </div>
+        <div class="gallery-item" data-type="video" data-category="cleaning">
+          <video muted playsinline preload="none">
+            <source src="assets/gallery/national-cleaning-day/community2.mp4" type="video/mp4">
+          </video>
+          <span class="media-tag">CLEANING DAY VIDEO</span>
+        </div>
+        <div class="gallery-item" data-type="video" data-category="cleaning">
+          <video muted playsinline preload="none">
+            <source src="assets/gallery/national-cleaning-day/community3.mp4" type="video/mp4">
+          </video>
+          <span class="media-tag">CLEANING DAY VIDEO</span>
+        </div>
+        <div class="gallery-item" data-type="video" data-category="cleaning">
+          <video muted playsinline preload="none">
+            <source src="assets/gallery/national-cleaning-day/community4.mp4" type="video/mp4">
+          </video>
+          <span class="media-tag">CLEANING DAY VIDEO</span>
         </div>
 
-        <div class="gallery-grid">
+        <!-- DANCE -->
+        <div class="gallery-item" data-type="photo" data-category="dance">
+          <img src="assets/gallery/Dance1.jpg" alt="All Eyes on Us dance performance" loading="lazy" decoding="async">
+          <span class="media-tag">DANCE</span>
+        </div>
 
-            <!-- VIDEO 1: EAST AFRICA GOT TALENT -->
-            <article class="gallery-item video-gallery-item"
-                     data-category="dance video"
-                     data-title="East Africa Got Talent">
+        <div class="gallery-item" data-type="photo" data-category="dance">
+          <img src="assets/gallery/Dance2.jpg" alt="Dance performance" loading="lazy" decoding="async">
+          <span class="media-tag">DANCE</span>
+        </div>
 
-                <div class="youtube-video">
-                    <video controls playsinline preload="metadata"
-                           poster="assets/gallery/dance1.jpg">
-                        <source src="assets/East Africa Got Talent.mp4" type="video/mp4">
-                        Your browser does not support HTML5 video.
-                    </video>
-                </div>
+        <div class="gallery-item" data-type="photo" data-category="dance">
+          <img src="assets/gallery/dance3.jpg" alt="Dance programme" loading="lazy" decoding="async">
+          <span class="media-tag">DANCE</span>
+        </div>
 
-                <span class="video-label">▶ Video</span>
+        <!-- ACROBATICS -->
+        <div class="gallery-item" data-type="photo" data-category="acrobatics">
+          <img src="assets/gallery/acrobatics1.jpg" alt="Acrobatics performance" loading="lazy" decoding="async">
+          <span class="media-tag">ACROBATICS</span>
+        </div>
 
-                <div class="gallery-caption">
-                    <h3>East Africa Got Talent</h3>
-                    <p>Stage showcase and competition journey.</p>
-                </div>
-            </article>
+        <div class="gallery-item" data-type="photo" data-category="acrobatics">
+          <img src="assets/gallery/acrobatics2.jpg" alt="Acrobatics training" loading="lazy" decoding="async">
+          <span class="media-tag">ACROBATICS</span>
+        </div>
 
-            <!-- VIDEO 2: COMMUNITY & BREAKFAST -->
-            <article class="gallery-item video-gallery-item"
-                     data-category="community video"
-                     data-title="Community Care &amp; Togetherness">
+        <!-- COMMUNITY -->
+        <div class="gallery-item" data-type="photo" data-category="community">
+          <img src="assets/gallery/scouting1.jpg" alt="Scouting activity" loading="lazy" decoding="async">
+          <span class="media-tag">SCOUTING</span>
+        </div>
 
-                <div class="youtube-video">
-                    <video controls playsinline preload="metadata"
-                           poster="assets/breakfast.jpg">
-                        <source src="assets/breakfast1.mp4" type="video/mp4">
-                        Your browser does not support HTML5 video.
-                    </video>
-                </div>
+        <div class="gallery-item" data-type="photo" data-category="community">
+          <img src="assets/gallery/school1.jpg" alt="Education support activity" loading="lazy" decoding="async">
+          <span class="media-tag">EDUCATION</span>
+        </div>
 
-                <span class="video-label">▶ Video</span>
+        <div class="gallery-item" data-type="photo" data-category="community">
+          <img src="assets/gallery/our-story3.jpg" alt="Community programme" loading="lazy" decoding="async">
+          <span class="media-tag">COMMUNITY</span>
+        </div>
 
-                <div class="gallery-caption">
-                    <h3>Community Care &amp; Togetherness</h3>
-                    <p>Supporting children and youth together.</p>
-                </div>
-            </article>
+        <!-- OTHER VIDEOS -->
+        <div class="gallery-item" data-type="video" data-category="community">
+          <video muted playsinline preload="none">
+            <source src="assets/bandtraining.mp4" type="video/mp4">
+          </video>
+          <span class="media-tag">EAST AFRICA GOT TALENT</span>
+        </div>
 
-            <!-- DANCE -->
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance1.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+      </div>
+    </section>
+  </div>
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance2.jpg" alt="Dance performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+  <!-- Media viewer -->
+  <div class="viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-label="Gallery media viewer" aria-hidden="true">
+    <button class="viewer-close" id="closeViewer" aria-label="Close viewer">&times;</button>
+    <button class="viewer-nav viewer-previous" id="previousMedia" aria-label="Previous media" title="Previous media">&lsaquo;</button>
+    <div class="viewer-panel">
+      <div class="viewer-content" id="viewerContent"></div>
+      <div class="viewer-caption" role="status">
+        <span id="viewerCaption"></span>
+        <span class="viewer-counter" id="viewerCounter"></span>
+      </div>
+    </div>
+    <button class="viewer-nav viewer-next" id="nextMedia" aria-label="Next media" title="Next media">&rsaquo;</button>
+  </div>
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance3.jpg" alt="Dance performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+  <!-- Call to action -->
+  <section class="gallery-cta">
+    <h2>Be Part of Our Story</h2>
+    <p>Join us as we use talent, creativity and community action to make a difference.</p>
+    <a href="contact.html">Get Involved</a>
+  </section>
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance4.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+  </main>
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance5.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+  <script src="header.js"></script>
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance6.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+  <script>
+    const galleryGrid = document.querySelector(".gallery-grid");
+    const galleryRoot = "assets/gallery/";
+    const cleaningRoot = "assets/gallery/national-cleaning-day/";
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance7.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+    const imageFiles = [
+      "Dance1.jpg", "Dance2.jpg", "Dance4.jpg", "Dance5.jpg", "Dance6.jpg", "Dance7.jpg",
+      "Founder2.jpg",
+      "acrobatics1.jpg", "acrobatics2.jpg", "acrobatics3.jpg", "acrobatics4.jpg", "acrobatics5.jpg",
+      "acrobatics6.jpg", "acrobatics7.jpg", "acrobatics8.jpg", "acrobatics9.jpg", "acrobatics10.jpg", "acrobatics11.jpg",
+      "art1.jpg", "art2.jpg", "art3.jpg", "art4.jpg", "art5.jpg", "art6.jpg", "art7.jpg", "art8.jpg", "art9.jpg", "art10.jpg",
+      "band3.jpg", "band4.jpg", "band5.jpg", "band6.jpg", "band7.jpg", "band8.jpg", "band9.jpg", "band10.jpg",
+      "dance3.jpg", "dance8.jpg", "dance9.jpg", "dance10.jpg", "dance11.jpg",
+      "donation1.jpg", "gallery.jpg",
+      "our-story3.jpg", "our-story4.jpg", "our-story5.jpg", "our-story6.jpg", "our-story7.jpg", "our-story8.jpg",
+      "our-story9.jpg", "our-story10.jpg", "our-story11.jpg", "our-story12.jpg", "our-story13.jpg", "our-story14.jpg", "our-story15.jpg",
+      "school1.jpg", "school2.jpg", "school3.jpg",
+      "scouting1.jpg", "scouting2.jpg", "scouting3.jpg", "scouting5.jpg", "scouting7.jpg", "scouting8.jpg", "scouting9.jpg"
+    ];
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance8.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+    const cleaningImages = [
+      "cleaning-01.jpg", "cleaning-02.jpg", "cleaning-11.jpg"
+    ];
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance9.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+    const cleaningVideos = [
+      { file: "cleaning-01.mp4", poster: "cleaning-01.jpg" }
+    ];
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance10.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+    const communityImages = [
+      "community3.jpg", "community4.jpg", "community5.jpg", "community6.jpg", "community7.jpg", "community8.jpg",
+      "community9.jpg", "community10.jpg", "community12.jpg", "community13.jpg", "community14.jpg"
+    ];
 
-            <button class="gallery-item" type="button" data-category="dance" data-title="Dance and Expression">
-                <img src="assets/gallery/dance11.jpg" alt="Dance activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Dance and Expression</h3><p>Creativity through movement</p></span>
-            </button>
+    const communityVideos = [
+      { file: "community2.mp4", poster: "community3.jpg" },
+      { file: "community3.mp4", poster: "community4.jpg" },
+      { file: "community4.mp4", poster: "community5.jpg" },
+      {
+        file: "../../bandtraining.mp4",
+        poster: "../../band.jpg",
+        title: "Band training video",
+        label: "BAND TRAINING"
+      }
+    ];
 
-            <!-- ACROBATICS -->
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics1.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+    function getCategory(fileName) {
+      const name = fileName.toLowerCase();
+      if (name.includes("dance")) return "dance";
+      if (name.includes("acrobatics")) return "acrobatics";
+      if (name.includes("art")) return "art";
+      if (name.includes("band")) return "band";
+      if (name.includes("school")) return "school";
+      if (name.includes("scouting")) return "scouting";
+      if (name.includes("donation")) return "community";
+      if (name.includes("our-story") || name === "gallery.jpg" || name.includes("founder")) return "community";
+      return "community";
+    }
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics2.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+    function getLabel(fileName) {
+      const name = fileName.toLowerCase();
+      if (name.includes("dance")) return "DANCE";
+      if (name.includes("acrobatics")) return "ACROBATICS";
+      if (name.includes("art")) return "ART";
+      if (name.includes("band")) return "BAND";
+      if (name.includes("school")) return "EDUCATION";
+      if (name.includes("scouting")) return "SCOUTING";
+      if (name.includes("donation")) return "DONATION";
+      if (name.includes("our-story")) return "OUR STORY";
+      if (name.includes("founder")) return "FOUNDER";
+      return "COMMUNITY";
+    }
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics3.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+    function createImageCard(src, alt, category, label) {
+      const item = document.createElement("button");
+      item.className = "gallery-item";
+      item.type = "button";
+      item.setAttribute("aria-label", "View photo: " + alt);
+      item.dataset.type = "photo";
+      item.dataset.category = category;
+      item.dataset.caption = alt;
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics4.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = alt;
+      image.loading = "lazy";
+      image.decoding = "async";
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics5.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+      const tag = document.createElement("span");
+      tag.className = "media-tag";
+      tag.textContent = label;
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics6.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+      item.append(image, tag);
+      galleryGrid.appendChild(item);
+    }
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics7.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+    function createVideoCard(src, poster, alt, category, label) {
+      const item = document.createElement("button");
+      item.className = "gallery-item";
+      item.type = "button";
+      item.setAttribute("aria-label", "Play video: " + alt);
+      item.dataset.type = "video";
+      item.dataset.category = category;
+      item.dataset.caption = alt;
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics8.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+      const video = document.createElement("video");
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.poster = poster;
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics9.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+      const source = document.createElement("source");
+      source.src = src;
+      source.type = "video/mp4";
+      video.appendChild(source);
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics10.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+      const tag = document.createElement("span");
+      tag.className = "media-tag";
+      tag.textContent = label;
 
-            <button class="gallery-item" type="button" data-category="acrobatics" data-title="Acrobatics">
-                <img src="assets/gallery/acrobatics11.jpg" alt="Acrobatics performance" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Acrobatics</h3><p>Skill, discipline and teamwork</p></span>
-            </button>
+      const playIndicator = document.createElement("span");
+      playIndicator.className = "video-play-indicator";
+      playIndicator.setAttribute("aria-hidden", "true");
+      playIndicator.textContent = "▶";
 
-            <!-- MUSIC AND BAND -->
-            <button class="gallery-item" type="button" data-category="music" data-title="Music and Band">
-                <img src="assets/Band performing live.jpg" alt="Band performing live" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Music and Band</h3><p>Making music together</p></span>
-            </button>
+      item.append(video, playIndicator, tag);
+      galleryGrid.appendChild(item);
+    }
 
-            <button class="gallery-item" type="button" data-category="music" data-title="Music and Band">
-                <img src="assets/band2.jpg" alt="Band activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Music and Band</h3><p>Making music together</p></span>
-            </button>
+    galleryGrid.innerHTML = "";
 
-            <button class="gallery-item" type="button" data-category="music" data-title="Music and Band">
-                <img src="assets/gallery/band3.jpg" alt="Band activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Music and Band</h3><p>Making music together</p></span>
-            </button>
+    cleaningImages.forEach((fileName, index) => {
+      createImageCard(
+        cleaningRoot + fileName,
+        "National Cleaning Day activity " + (index + 1),
+        "cleaning",
+        "CLEANING DAY"
+      );
+    });
 
-            <button class="gallery-item" type="button" data-category="music" data-title="Music and Band">
-                <img src="assets/gallery/band4.jpg" alt="Band activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Music and Band</h3><p>Making music together</p></span>
-            </button>
+    cleaningVideos.forEach((video, index) => {
+      createVideoCard(
+        cleaningRoot + video.file,
+        cleaningRoot + video.poster,
+        "National Cleaning Day video " + (index + 1),
+        "cleaning",
+        "CLEANING DAY VIDEO"
+      );
+    });
 
-            <button class="gallery-item" type="button" data-category="music" data-title="Music and Band">
-                <img src="assets/gallery/band5.jpg" alt="Band activity" loading="lazy">
-                <span class="tap-hint">⛶ View Full Screen</span>
-                <span class="gallery-caption"><h3>Music and Band</h3><p>Making music together</p></span>
-            </button>
+    communityImages.forEach((fileName, index) => {
+      createImageCard(
+        cleaningRoot + fileName,
+        "Community activity " + (index + 1),
+        "community",
+        "COMMUNITY"
+      );
+    });
 
-            <button class="gallery-item" type="button" data-category="music" data-title="Music and Band">
-                <img src="assets/gallery
+    communityVideos.forEach((video, index) => {
+      createVideoCard(
+        cleaningRoot + video.file,
+        cleaningRoot + video.poster,
+        video.title || "Community video " + (index + 1),
+        "community",
+        video.label || "COMMUNITY VIDEO"
+      );
+    });
+
+    imageFiles.forEach(fileName => {
+      const category = getCategory(fileName);
+      createImageCard(
+        galleryRoot + fileName,
+        getLabel(fileName) + " gallery photo",
+        category,
+        getLabel(fileName)
+      );
+    });
+
+    const filters = document.querySelector(".filters");
+    ["art", "band", "school", "scouting"].forEach(category => {
+      const button = document.createElement("button");
+      button.className = "filter-btn";
+      button.dataset.filter = category;
+      button.textContent = category === "school" ? "Education" : category.charAt(0).toUpperCase() + category.slice(1);
+      filters.appendChild(button);
+    });
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    let galleryItems = document.querySelectorAll(".gallery-item");
+
+    function bindFilters() {
+      filterButtons.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+      });
+
+      filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+          });
+          button.classList.add("active");
+          button.setAttribute("aria-pressed", "true");
+
+          const filter = button.dataset.filter;
+          galleryItems.forEach(item => {
+            const show =
+              filter === "all" ||
+              filter === item.dataset.type ||
+              filter === item.dataset.category;
+            item.classList.toggle("hidden", !show);
+          });
+        });
+      });
+    }
+
+    bindFilters();
+
+    const viewer = document.getElementById("mediaViewer");
+    const viewerContent = document.getElementById("viewerContent");
+    const viewerCaption = document.getElementById("viewerCaption");
+    const viewerCounter = document.getElementById("viewerCounter");
+    const closeViewer = document.getElementById("closeViewer");
+    const previousMedia = document.getElementById("previousMedia");
+    const nextMedia = document.getElementById("nextMedia");
+    let currentGalleryItem = null;
+    let returnFocusTarget = null;
+
+    function showMedia(item, trigger) {
+      const opening = !viewer.classList.contains("open");
+      if (opening) returnFocusTarget = trigger || item;
+
+      const currentVideo = viewerContent.querySelector("video");
+      if (currentVideo) {
+        currentVideo.pause();
+        currentVideo.removeAttribute("src");
+        currentVideo.load();
+      }
+
+      viewerContent.innerHTML = "";
+      currentGalleryItem = item;
+
+      const image = item.querySelector("img");
+      const video = item.querySelector("video");
+
+      if (image) {
+        const largeImage = document.createElement("img");
+        largeImage.src = image.src;
+        largeImage.alt = image.alt;
+        viewerContent.appendChild(largeImage);
+      }
+
+      if (video) {
+        const source = video.querySelector("source");
+        const largeVideo = document.createElement("video");
+        largeVideo.src = source.src;
+        largeVideo.controls = true;
+        largeVideo.autoplay = true;
+        largeVideo.muted = true;
+        largeVideo.playsInline = true;
+        viewerContent.appendChild(largeVideo);
+      }
+
+      const visibleItems = Array.from(galleryItems).filter(
+        galleryItem => !galleryItem.classList.contains("hidden")
+      );
+      const currentIndex = visibleItems.indexOf(item);
+      const canNavigate = visibleItems.length > 1;
+      previousMedia.disabled = !canNavigate;
+      nextMedia.disabled = !canNavigate;
+      viewerCaption.textContent = item.dataset.caption || (image ? image.alt : "Gallery media");
+      viewerCounter.textContent = (currentIndex + 1) + " / " + visibleItems.length;
+
+      viewer.classList.add("open");
+      viewer.setAttribute("aria-hidden", "false");
+      if (opening) closeViewer.focus();
+    }
+
+    function showAdjacentMedia(direction) {
+      const visibleItems = Array.from(galleryItems).filter(
+        item => !item.classList.contains("hidden")
+      );
+      if (visibleItems.length < 2) return;
+
+      const currentIndex = visibleItems.indexOf(currentGalleryItem);
+      const nextIndex = (currentIndex + direction + visibleItems.length) % visibleItems.length;
+      showMedia(visibleItems[nextIndex]);
+    }
+
+    galleryItems.forEach(item => {
+      item.addEventListener("click", () => showMedia(item, item));
+    });
+
+    previousMedia.addEventListener("click", () => showAdjacentMedia(-1));
+    nextMedia.addEventListener("click", () => showAdjacentMedia(1));
+
+    function closeMediaViewer() {
+      const focusTarget = returnFocusTarget;
+      const video = viewerContent.querySelector("video");
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+      viewer.classList.remove("open");
+      viewer.setAttribute("aria-hidden", "true");
+      viewerContent.innerHTML = "";
+      viewerCaption.textContent = "";
+      viewerCounter.textContent = "";
+      currentGalleryItem = null;
+      returnFocusTarget = null;
+      if (focusTarget && focusTarget.isConnected) focusTarget.focus();
+    }
+
+    closeViewer.addEventListener("click", closeMediaViewer);
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) closeMediaViewer();
+    });
+    document.addEventListener("keydown", event => {
+      if (!viewer.classList.contains("open")) return;
+      if (event.key === "Escape") {
+        closeMediaViewer();
+      } else if (event.key === "Tab") {
+        const focusableElements = Array.from(
+          viewer.querySelectorAll('button:not(:disabled), video[controls]')
+        );
+        if (!focusableElements.length) {
+          event.preventDefault();
+          closeViewer.focus();
+          return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        const focusIsOutsideViewer = !viewer.contains(document.activeElement);
+
+        if (event.shiftKey && (document.activeElement === firstElement || focusIsOutsideViewer)) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && (document.activeElement === lastElement || focusIsOutsideViewer)) {
+          event.preventDefault();
+          firstElement.focus();
+        }
+      } else if (event.key === "ArrowLeft" && !(event.target instanceof HTMLVideoElement)) {
+        event.preventDefault();
+        showAdjacentMedia(-1);
+      } else if (event.key === "ArrowRight" && !(event.target instanceof HTMLVideoElement)) {
+        event.preventDefault();
+        showAdjacentMedia(1);
+      }
+    });
+  </script>
+
+</body>
+</html>

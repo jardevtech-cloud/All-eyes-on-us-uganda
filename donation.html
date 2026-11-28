@@ -7,6 +7,12 @@
 
     <title>Donate | All Eyes on Us Uganda</title>
     <meta name="description" content="Support All Eyes on Us Uganda through Airtel Money, Western Union, bank transfer or physical donations. Help create opportunities for young people.">
+    <meta property="og:title" content="Donate | All Eyes on Us Uganda">
+    <meta property="og:description" content="Support All Eyes on Us Uganda through Airtel Money, Western Union, bank transfer or physical donations. Help create opportunities for young people.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Donate | All Eyes on Us Uganda">
+    <meta name="twitter:description" content="Support All Eyes on Us Uganda through Airtel Money, Western Union, bank transfer or physical donations. Help create opportunities for young people.">
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="header.css">
@@ -14,7 +20,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -63,7 +69,9 @@
         }
 
         .eyebrow {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             padding: 7px 15px;
             background: #FCDC04;
             color: #111;
@@ -72,6 +80,12 @@
             font-weight: 900;
             letter-spacing: 1px;
             text-transform: uppercase;
+        }
+
+        .eyebrow img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
         }
 
         .donation-hero h1 {
@@ -113,7 +127,7 @@
         }
 
         .section {
-            padding: 75px 7%;
+            padding: var(--section-space) var(--layout-gutter);
         }
 
         .section-heading {
@@ -159,7 +173,7 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 25px;
-            max-width: 1100px;
+            max-width: var(--container);
             margin: auto;
         }
 
@@ -176,9 +190,16 @@
             height: 62px;
             display: grid;
             place-items: center;
+            overflow: hidden;
             border-radius: 13px;
             background: #fff5c7;
             font-size: 30px;
+        }
+
+        .donation-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .donation-card h3 {
@@ -190,6 +211,48 @@
         .donation-card p {
             color: #666;
             font-size: 14px;
+        }
+
+        .support-use-heading {
+            margin: 28px 0 16px;
+            color: #171717;
+            font-size: 19px;
+            text-align: left;
+        }
+
+        .support-use-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            text-align: left;
+        }
+
+        .support-use-card {
+            padding: 18px;
+            border: 1px solid #e8e4d8;
+            border-top: 3px solid #FCDC04;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .support-use-card h4 {
+            margin: 0 0 6px;
+            color: #171717;
+            font-size: 16px;
+        }
+
+        .support-use-card p {
+            margin: 0;
+        }
+
+        .allocation-note {
+            margin: 16px 0 0;
+            padding: 14px;
+            border-radius: 8px;
+            background: #fff;
+            color: #555;
+            font-size: 14px;
+            text-align: left;
         }
 
         .detail-box {
@@ -209,6 +272,38 @@
             color: #111;
         }
 
+        .airtel-qr {
+            margin-top: 16px;
+        }
+
+        .airtel-qr summary {
+            color: #171717;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .airtel-qr figure {
+            margin: 12px 0 0;
+        }
+
+        .airtel-qr img {
+            display: block;
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            margin: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .airtel-qr figcaption {
+            max-width: 300px;
+            margin: 10px auto 0;
+            color: #666;
+            font-size: 13px;
+            text-align: center;
+        }
+
         .copy-button {
             border: 0;
             background: #171717;
@@ -223,15 +318,6 @@
 
         .copy-button:hover {
             background: #D9232A;
-        }
-
-        .western-union-image {
-            width: 100%;
-            max-width: 190px;
-            height: 65px;
-            object-fit: contain;
-            object-position: left center;
-            margin-top: 12px;
         }
 
         .physical-section {
@@ -277,7 +363,7 @@
         }
 
         .contact-section {
-            padding: 75px 7%;
+            padding: var(--section-space) var(--layout-gutter);
             text-align: center;
             background: #171717;
             color: white;
@@ -344,8 +430,18 @@
             font-size: 12px;
         }
 
+        @media (max-width: 950px) {
+            .support-use-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 750px) {
             .donation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-use-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -355,7 +451,11 @@
             }
 
             .section {
-                padding: 55px 6%;
+                padding: var(--section-space-mobile) var(--layout-gutter);
+            }
+
+            .contact-section {
+                padding: var(--section-space-mobile) var(--layout-gutter);
             }
 
             .physical-box {
@@ -374,12 +474,16 @@
     <div id="site-header"></div>
     <div class="uganda-stripe"></div>
 
+    <main id="main-content" tabindex="-1">
     <!-- HERO -->
     <section class="donation-hero">
 
         <div class="hero-content">
 
-            <span class="eyebrow">Make a Difference</span>
+            <span class="eyebrow">
+                <img src="assets/donate-icon.png" alt="" aria-hidden="true">
+                Make a Difference
+            </span>
 
             <h1>Support Our Work</h1>
 
@@ -421,6 +525,41 @@
                 opportunities for children and young people.
             </p>
 
+            <h3 class="support-use-heading">Examples of what contributions may support</h3>
+
+            <div class="support-use-grid">
+                <article class="support-use-card">
+                    <h4>Training resources</h4>
+                    <p>Materials and equipment for practice and programme activities.</p>
+                </article>
+                <article class="support-use-card">
+                    <h4>Instruments</h4>
+                    <p>Resources that support music learning and performance.</p>
+                </article>
+                <article class="support-use-card">
+                    <h4>Costumes</h4>
+                    <p>Clothing and supplies for performances and activities.</p>
+                </article>
+                <article class="support-use-card">
+                    <h4>Learning materials</h4>
+                    <p>Resources that support education and skill development.</p>
+                </article>
+                <article class="support-use-card">
+                    <h4>Performance opportunities</h4>
+                    <p>Support that helps young people take part in performances and showcases.</p>
+                </article>
+                <article class="support-use-card">
+                    <h4>Practical assistance</h4>
+                    <p>Other needs that help children and young people participate.</p>
+                </article>
+            </div>
+
+            <p class="allocation-note">
+                These are possible support areas, not a fixed allocation.
+                We do not publish percentage splits; specific needs can change.
+                Contact us if you would like to discuss a contribution.
+            </p>
+
         </div>
 
     </section>
@@ -443,7 +582,9 @@
             <!-- AIRTEL MONEY -->
             <article class="donation-card">
 
-                <div class="donation-icon">📱</div>
+                <div class="donation-icon">
+                    <img src="assets/airtel-money.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                </div>
 
                 <h3>Airtel Money</h3>
 
@@ -466,6 +607,22 @@
                         Copy Number
                     </button>
 
+                    <details class="airtel-qr">
+                        <summary>Show Airtel Money QR code</summary>
+                        <figure>
+                            <img
+                                src="assets/airtel-money-qr.png"
+                                alt="Airtel Money QR code for wallet number 705446043"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <figcaption>
+                                Scan with Airtel Money, then verify the recipient
+                                and number before confirming the transfer.
+                            </figcaption>
+                        </figure>
+                    </details>
+
                     <p>
                         Please contact us to confirm the
                         recipient details before sending.
@@ -478,7 +635,9 @@
             <!-- WESTERN UNION -->
             <article class="donation-card">
 
-                <div class="donation-icon">🌍</div>
+                <div class="donation-icon">
+                    <img src="assets/western-union.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                </div>
 
                 <h3>Western Union</h3>
 
@@ -486,13 +645,6 @@
                     International supporters may use Western Union
                     to send contributions.
                 </p>
-
-                <img
-                    src="assets/western-union.png"
-                    alt="Western Union"
-                    class="western-union-image"
-                    loading="lazy"
-                >
 
                 <div class="detail-box">
 
@@ -520,7 +672,9 @@
             <!-- BANK TRANSFER -->
             <article class="donation-card">
 
-                <div class="donation-icon">🏦</div>
+                <div class="donation-icon">
+                    <img src="assets/centenary-bank.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                </div>
 
                 <h3>Bank Transfer</h3>
 
@@ -653,6 +807,8 @@
 
     </section>
 
+    </main>
+
     <!-- FOOTER -->
     <footer class="site-footer">
 
@@ -728,12 +884,15 @@
 
         function copyDetail(elementId, button) {
             const text = document.getElementById(elementId).textContent.trim();
+            const originalLabel =
+                button.dataset.copyLabel || button.textContent.trim();
+            button.dataset.copyLabel = originalLabel;
 
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(text).then(function() {
                     button.textContent = "Copied!";
                     setTimeout(function() {
-                        button.textContent = "Copy";
+                        button.textContent = originalLabel;
                     }, 1800);
                 }).catch(function() {
                     alert("Please copy this detail manually: " + text);

@@ -8,6 +8,12 @@
     <title>Our Impact | All Eyes on Us Uganda</title>
 
     <meta name="description" content="Discover how All Eyes on Us Uganda supports children and young people through creativity, talent development and community participation.">
+    <meta property="og:title" content="Our Impact | All Eyes on Us Uganda">
+    <meta property="og:description" content="Discover how All Eyes on Us Uganda supports children and young people through creativity, talent development and community participation.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Our Impact | All Eyes on Us Uganda">
+    <meta name="twitter:description" content="Discover how All Eyes on Us Uganda supports children and young people through creativity, talent development and community participation.">
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="header.css">
@@ -15,7 +21,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -114,7 +120,7 @@
         }
 
         .section {
-            padding: 75px 7%;
+            padding: var(--section-space) var(--layout-gutter);
         }
 
         .section-heading {
@@ -161,7 +167,7 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
-            max-width: 1150px;
+            max-width: var(--container);
             margin: auto;
         }
 
@@ -174,13 +180,17 @@
         }
 
         .impact-icon {
-            width: 55px;
-            height: 55px;
+            width: 150px;
+            height: 150px;
             display: grid;
             place-items: center;
             background: #fff5c7;
-            border-radius: 12px;
-            font-size: 27px;
+            border-radius: 16px;
+            font-size: 52px;
+        }
+
+        .impact-card img.impact-icon {
+            object-fit: cover;
         }
 
         .impact-card h3 {
@@ -203,7 +213,7 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 25px;
-            max-width: 1100px;
+            max-width: var(--container);
             margin: auto;
         }
 
@@ -254,8 +264,17 @@
             margin-bottom: 0;
         }
 
+        .transparency .reporting-status {
+            margin: 0 0 16px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #fff;
+            color: #171717;
+            font-weight: 700;
+        }
+
         .join-section {
-            padding: 75px 7%;
+            padding: var(--section-space) var(--layout-gutter);
             text-align: center;
             color: #fff;
             background: #171717;
@@ -336,7 +355,11 @@
             }
 
             .section {
-                padding: 55px 6%;
+                padding: var(--section-space-mobile) var(--layout-gutter);
+            }
+
+            .join-section {
+                padding: var(--section-space-mobile) var(--layout-gutter);
             }
 
             .story-card img {
@@ -355,6 +378,7 @@
     <div id="site-header"></div>
     <div class="uganda-stripe"></div>
 
+    <main id="main-content" tabindex="-1">
     <!-- HERO -->
     <section class="impact-hero">
         <div class="hero-content">
@@ -417,8 +441,11 @@
         <div class="impact-areas">
 
             <article class="impact-card">
-                <div> <img src="assets/dance1.jpg" 
-                alt="Talent Development" class="impact-icon"></div>
+                <img
+                    src="assets/dance1.jpg"
+                    alt="Young people developing talent through dance"
+                    class="impact-icon"
+                 loading="lazy" decoding="async">
                 <h3>Talent Development</h3>
                 <p>
                     Creating spaces where children and young people
@@ -428,7 +455,12 @@
             </article>
 
             <article class="impact-card">
-                <div class="impact-icon">🌱</div>
+                <img
+                    src="assets/children.png"
+                    alt="Young people practicing skills together"
+                    class="impact-icon"
+                    loading="lazy"
+                 decoding="async">
                 <h3>Personal Growth</h3>
                 <p>
                     Encouraging confidence, discipline, teamwork
@@ -437,7 +469,12 @@
             </article>
 
             <article class="impact-card">
-                <div class="impact-icon">📚</div>
+                <img
+                    src="assets/gallery/school1.jpg"
+                    alt="Children taking part in a school activity"
+                    class="impact-icon"
+                    loading="lazy"
+                 decoding="async">
                 <h3>Education Support</h3>
                 <p>
                     Promoting learning and helping connect young
@@ -446,7 +483,12 @@
             </article>
 
             <article class="impact-card">
-                <div class="impact-icon">🤝</div>
+                <img
+                    src="assets/gallery/scouting1.jpg"
+                    alt="Young people participating in a scouting activity"
+                    class="impact-icon"
+                    loading="lazy"
+                 decoding="async">
                 <h3>Community Participation</h3>
                 <p>
                     Encouraging young people to work together,
@@ -456,7 +498,12 @@
             </article>
 
             <article class="impact-card">
-                <div class="impact-icon">🎶</div>
+                <img
+                    src="assets/performance.png"
+                    alt="Young performers sharing their creative talents"
+                    class="impact-icon"
+                    loading="lazy"
+                 decoding="async">
                 <h3>Culture and Expression</h3>
                 <p>
                     Supporting music, dance and cultural activities
@@ -465,7 +512,12 @@
             </article>
 
             <article class="impact-card">
-                <div class="impact-icon">🌍</div>
+                <img
+                    src="assets/gallery-community.jpg"
+                    alt="Community members gathered for a shared event"
+                    class="impact-icon"
+                    loading="lazy"
+                 decoding="async">
                 <h3>Partnership Opportunities</h3>
                 <p>
                     Building relationships with individuals,
@@ -496,7 +548,7 @@
                     src="assets/gallery/Dance7.jpg"
                     alt="Dance and cultural expression"
                     loading="lazy"
-                >
+                 decoding="async">
 
                 <div class="story-card-content">
                     <h3>Creative Expression</h3>
@@ -513,7 +565,7 @@
                     src="assets/Acrobatics performance.jpg"
                     alt="Acrobatics activity"
                     loading="lazy"
-                >
+                 decoding="async">
 
                 <div class="story-card-content">
                     <h3>Building Skills Together</h3>
@@ -530,7 +582,7 @@
                     src="assets/band.jpg"
                     alt="Music and band activities"
                     loading="lazy"
-                >
+                 decoding="async">
 
                 <div class="story-card-content">
                     <h3>Music and Performance</h3>
@@ -547,7 +599,7 @@
                     src="assets/Scout.jpg"
                     alt="Scouting and community participation"
                     loading="lazy"
-                >
+                 decoding="async">
 
                 <div class="story-card-content">
                     <h3>Community Participation</h3>
@@ -574,6 +626,11 @@
         <div class="transparency">
 
             <h3>Our Commitment to Transparency</h3>
+
+            <p class="reporting-status">
+                Verified impact figures and participant stories are not yet
+                published on this site.
+            </p>
 
             <p>
                 We want our impact reporting to reflect real activities
@@ -609,6 +666,8 @@
         </a>
 
     </section>
+
+    </main>
 
     <!-- FOOTER -->
     <footer class="site-footer">
