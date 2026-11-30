@@ -54,7 +54,9 @@
                     aria-expanded="false"
                     aria-controls="siteMainNav"
                 >
-                    ☰
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
                 </button>
 
                 <nav class="site-main-nav" id="siteMainNav" aria-label="Primary navigation">
@@ -94,7 +96,6 @@
         toggle.addEventListener("click", function () {
             const opened = nav.classList.toggle("open");
 
-            toggle.textContent = opened ? "×" : "☰";
             toggle.setAttribute("aria-label", opened ? "Close navigation" : "Open navigation");
             toggle.setAttribute("aria-expanded", String(opened));
         });
@@ -102,7 +103,6 @@
         nav.querySelectorAll("a").forEach(function (link) {
             link.addEventListener("click", function () {
                 nav.classList.remove("open");
-                toggle.textContent = "☰";
                 toggle.setAttribute("aria-label", "Open navigation");
                 toggle.setAttribute("aria-expanded", "false");
             });
@@ -112,7 +112,6 @@
             if (event.key !== "Escape" || !nav.classList.contains("open")) return;
 
             nav.classList.remove("open");
-            toggle.textContent = "☰";
             toggle.setAttribute("aria-label", "Open navigation");
             toggle.setAttribute("aria-expanded", "false");
             toggle.focus();

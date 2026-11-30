@@ -108,14 +108,73 @@
 }
 
 .site-menu-toggle {
+    position: relative;
     display: none;
+    width: 48px;
+    height: 44px;
+    padding: 8px;
+    place-content: center;
+    gap: 5px;
     background: #FCDC04;
     color: #000000;
     border: 0;
-    padding: 10px 14px;
-    font-size: 24px;
     border-radius: 8px;
     cursor: pointer;
+}
+
+.site-menu-toggle > span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    animation: siteMenuIconBlink .5s step-end infinite;
+}
+
+.site-menu-toggle::before {
+    content: "➜";
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 6px);
+    display: grid;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    transform: translate(-2px, -50%);
+    border-radius: 50%;
+    background: #7E22CE;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1;
+    animation: siteMenuPointerNudge .5s ease-in-out infinite;
+}
+
+.site-menu-toggle[aria-expanded="true"]::before {
+    display: none;
+}
+
+.site-menu-toggle[aria-expanded="true"] > span {
+    display: none;
+    animation: none;
+}
+
+.site-menu-toggle[aria-expanded="true"]::after {
+    content: "×";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    line-height: 1;
+}
+
+@keyframes siteMenuPointerNudge {
+    50% { transform: translate(1px, -50%); }
+}
+
+@keyframes siteMenuIconBlink {
+    50% { opacity: 0; }
 }
 
 @media (max-width: 1050px) {
@@ -145,7 +204,7 @@
 
 @media (max-width: 850px) {
     .site-menu-toggle {
-        display: block;
+        display: grid;
     }
 
     .site-nav-wrap {
@@ -192,5 +251,12 @@
 
     .site-brand small {
         font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-menu-toggle::before,
+    .site-menu-toggle > span {
+        animation: none;
     }
 }

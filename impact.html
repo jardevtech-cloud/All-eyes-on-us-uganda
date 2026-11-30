@@ -425,6 +425,15 @@
         </div>
     </section>
 
+    <section class="section" id="impact-metrics">
+        <div class="section-heading">
+            <span>Published figures</span>
+            <h2>Impact in Numbers</h2>
+        </div>
+        <p id="supabase-impact-status" class="program-data-status" role="status">Live impact metrics are loading.</p>
+        <div class="impact-areas" id="supabase-impact-metrics"></div>
+    </section>
+
     <!-- IMPACT AREAS -->
     <section class="section" id="our-work">
 
@@ -529,89 +538,19 @@
         </div>
     </section>
 
-    <!-- OUR WORK IN ACTION -->
+    <!-- LIVE MEDIA -->
     <section class="section stories-section">
 
         <div class="section-heading">
-            <span>Our Work in Action</span>
-            <h2>Experiences That Bring People Together</h2>
+            <span>Published media</span>
+            <h2>Our Work in Action</h2>
             <p>
-                Our activities create opportunities for participation,
-                learning, expression and connection.
+                Photos and videos shared by administrators from programmes,
+                events and community activities.
             </p>
         </div>
-
-        <div class="story-grid">
-
-            <article class="story-card">
-                <img
-                    src="assets/gallery/Dance7.jpg"
-                    alt="Dance and cultural expression"
-                    loading="lazy"
-                 decoding="async">
-
-                <div class="story-card-content">
-                    <h3>Creative Expression</h3>
-                    <p>
-                        Dance and cultural activities give young
-                        people opportunities to express themselves
-                        and develop their creative abilities.
-                    </p>
-                </div>
-            </article>
-
-            <article class="story-card">
-                <img
-                    src="assets/Acrobatics performance.jpg"
-                    alt="Acrobatics activity"
-                    loading="lazy"
-                 decoding="async">
-
-                <div class="story-card-content">
-                    <h3>Building Skills Together</h3>
-                    <p>
-                        Group activities encourage cooperation,
-                        practice, discipline and learning from
-                        one another.
-                    </p>
-                </div>
-            </article>
-
-            <article class="story-card">
-                <img
-                    src="assets/band.jpg"
-                    alt="Music and band activities"
-                    loading="lazy"
-                 decoding="async">
-
-                <div class="story-card-content">
-                    <h3>Music and Performance</h3>
-                    <p>
-                        Music and performance activities create
-                        opportunities for creativity, teamwork
-                        and community engagement.
-                    </p>
-                </div>
-            </article>
-
-            <article class="story-card">
-                <img
-                    src="assets/Scout.jpg"
-                    alt="Scouting and community participation"
-                    loading="lazy"
-                 decoding="async">
-
-                <div class="story-card-content">
-                    <h3>Community Participation</h3>
-                    <p>
-                        Group and community activities encourage
-                        responsibility, service and positive
-                        participation.
-                    </p>
-                </div>
-            </article>
-
-        </div>
+        <p id="public-impact-gallery-status" class="program-data-status" role="status">Loading published media…</p>
+        <div class="public-content-grid" id="public-impact-gallery"></div>
 
     </section>
 
@@ -627,19 +566,12 @@
 
             <h3>Our Commitment to Transparency</h3>
 
-            <p class="reporting-status">
-                Verified impact figures and participant stories are not yet
-                published on this site.
-            </p>
-
             <p>
-                We want our impact reporting to reflect real activities
-                and verifiable results. We are working to document
-                participation, programmes, community engagement,
-                achievements and personal stories. Numerical results
-                will be published when they have been properly
-                documented and verified. Photographs and personal
-                stories will be shared with appropriate consent.
+                Impact metrics and media shown on this page are published
+                from records entered by administrators. Only share personal
+                stories or photographs after confirming appropriate consent.
+                Attendance figures are not available because the supplied
+                database schema has no attendance records.
             </p>
 
         </div>
@@ -737,10 +669,13 @@
 
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
     <script>
-        document.getElementById("copyright-year").textContent =
-            new Date().getFullYear();
+        document.getElementById("copyright-year").textContent = new Date().getFullYear();
     </script>
+    <script src="public-content.js"></script>
 
 </body>
 </html>

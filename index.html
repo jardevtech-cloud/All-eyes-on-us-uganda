@@ -143,10 +143,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(32px, 4.5vw, 56px);
-      line-height: 1.12;
-      margin: 16px 0;
-      font-weight: 900;
+      font-size: clamp(22px, 3.2vw, 37px );
+      line-height: 1.00;
+      margin: 13px 0;
+      font-weight: 540;
     }
 
     .hero h1 span {
@@ -155,7 +155,7 @@
 
     .hero .hero-description {
       color: #eee;
-      font-size: 16px;
+      font-size: 13px;
       line-height: 1.75;
       max-width: 620px;
     }
@@ -1021,10 +1021,11 @@
   <main id="main-content" tabindex="-1">
 
     <!-- HERO VIDEO SECTION -->
-    <section class="hero">
+    <section class="hero" data-homepage-section="hero">
 
       <video
         class="hero-video"
+        data-homepage-media
         autoplay
         muted
         loop
@@ -1051,18 +1052,17 @@
             UGANDA • COMMUNITY-BASED ORGANIZATION
           </span>
 
-          <h1>
-            We are not just teaching children how to dance;
-            <span>we are using talent, creativity and culture to transform lives.</span>
+          <h1 data-homepage-field="title">
+           We transform young lives in Uganda through;<span> talent, creativity, and culture.</span>
           </h1>
 
-          <p class="hero-description">
+          <p class="hero-description" data-homepage-field="subtitle">
             We empower vulnerable children and young people through dance,
             acrobatics, music, cultural expression and talent development.
           </p>
 
           <div class="hero-buttons">
-            <a href="donation.html" class="button button-yellow">
+            <a href="donation.html" class="button button-yellow" data-homepage-cta data-homepage-field="cta_text">
               Support Our Mission →
             </a>
 
@@ -1076,61 +1076,40 @@
     </section>
 
     <!-- PROGRAMMES -->
-    <section class="programme-strip">
+    <section class="programme-strip" data-homepage-section="programmes">
       <div class="container">
 
-        <h2>Our Programmes</h2>
+        <h2 data-homepage-field="title">Our Programmes</h2>
 
-        <p class="programme-strip-intro">
+        <p class="programme-strip-intro" data-homepage-field="subtitle">
           Discover how we use creativity, culture and learning to create opportunities.
         </p>
 
-        <div class="programme-grid">
+        <p id="public-programmes-status" class="public-content-status" role="status">Loading published programmes…</p>
+        <div class="programme-grid"></div>
+      </div>
+    </section>
 
-          <a href="program.html#dance" class="programme-card">
-            <img src="assets/gallery/Dance4.jpg" alt="Dance programme" loading="lazy" decoding="async">
-            <h3>Dance</h3>
-            <p>Expression, confidence and creativity.</p>
-          </a>
-
-          <a href="program.html#acrobatics" class="programme-card">
-            <img src="assets/Acrobatics performance.jpg" alt="Acrobatics programme" loading="lazy" decoding="async">
-            <h3>Acrobatics</h3>
-            <p>Strength, discipline and teamwork.</p>
-          </a>
-
-          <a href="program.html#band" class="programme-card">
-            <img src="assets/band.jpg" alt="Brass band and music" loading="lazy" decoding="async">
-            <h3>Brass Band</h3>
-            <p>Music, learning and performance.</p>
-          </a>
-
-          <a href="program.html#scouting" class="programme-card">
-            <img src="assets/Scout.jpg" alt="Scouting programme" loading="lazy" decoding="async">
-            <h3>Scouting</h3>
-            <p>Leadership and community service.</p>
-          </a>
-
-          <a href="program.html#education" class="programme-card">
-            <img src="assets/our-story.jpg" alt="Children learning together" loading="lazy" decoding="async">
-            <h3>Education Support</h3>
-            <p>Learning and personal development.</p>
-          </a>
-
-        </div>
+    <section class="project-section" data-homepage-section="projects">
+      <div class="container">
+        <p class="section-kicker">OUR PROJECTS</p>
+        <h2 data-homepage-field="title">Current Projects</h2>
+        <p data-homepage-field="subtitle">Projects published by All Eyes on Us Uganda.</p>
+        <p id="public-projects-status" class="public-content-status" role="status">Loading published projects…</p>
+        <div class="public-content-grid" id="public-projects"></div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="about-section">
+    <section class="about-section" data-homepage-section="about">
       <div class="container about-layout">
 
         <div>
           <p class="section-kicker">WHO WE ARE</p>
 
-          <h2>All Eyes on Us Uganda</h2>
+          <h2 data-homepage-field="title">All Eyes on Us Uganda</h2>
 
-          <p>
+          <p data-homepage-field="body">
             All Eyes on Us Uganda – Kalleous Organization Ltd. is a
             community-based organization dealing with young homeless and
             needy children/youth ranging from 4 to 24 years who are skilled
@@ -1177,104 +1156,21 @@
     </section>
 
     <!-- IMPACT -->
-    <section class="impact-section">
+    <section class="impact-section" data-homepage-section="impact">
       <div class="container">
 
         <p class="section-kicker">OUR IMPACT</p>
 
-        <h2>Every Talent Deserves an Opportunity.</h2>
+        <h2 data-homepage-field="title">Every Talent Deserves an Opportunity.</h2>
 
-        <p class="impact-intro">
-          We want our supporters to understand the difference their support
-          makes. We are building a record of our participants, training
-          activities, performances, schools reached and individual stories.
+        <p class="impact-intro" data-homepage-field="subtitle">
+          Published figures and media come from records maintained by our
+          administrators. Stories and photographs are shared only with
+          appropriate consent.
         </p>
 
-        <div class="impact-grid">
-
-          <article class="impact-card">
-            <img
-              src="assets/our-story.jpg"
-              alt="Children participating in activities"
-              class="card-background"
-              loading="lazy"
-             decoding="async">
-
-            <div class="card-overlay"></div>
-
-            <div class="card-content">
-              <h3>Children Participating</h3>
-              <p>
-                We document the children and young people taking part
-                in our activities and training.
-              </p>
-            </div>
-          </article>
-
-          <article class="impact-card">
-            <img
-              src="assets/gallery/Dance7.jpg"
-              alt="Young people performing"
-              class="card-background"
-              loading="lazy"
-             decoding="async">
-
-            <div class="card-overlay"></div>
-
-            <div class="card-content">
-              <h3>Performances</h3>
-              <p>
-                We record performances, showcases and community events
-                involving our participants.
-              </p>
-            </div>
-          </article>
-
-          <article class="impact-card">
-            <img
-              src="assets/Scout.jpg"
-              alt="Community and scouting activities"
-              class="card-background"
-              loading="lazy"
-             decoding="async">
-
-            <div class="card-overlay"></div>
-
-            <div class="card-content">
-              <h3>Schools &amp; Communities</h3>
-              <p>
-                We track the schools, communities and groups reached
-                through our activities.
-              </p>
-            </div>
-          </article>
-
-          <article class="impact-card">
-            <img
-              src="assets/Acrobatics performance.jpg"
-              alt="Young people developing their talents"
-              class="card-background"
-              loading="lazy"
-             decoding="async">
-
-            <div class="card-overlay"></div>
-
-            <div class="card-content">
-              <h3>Skills &amp; Stories</h3>
-              <p>
-                We highlight participant development, achievements and
-                personal success stories.
-              </p>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="impact-note">
-          Verified impact figures and participant stories are not yet
-          published on this site. We share them only after verification
-          and appropriate consent.
-        </div>
+        <p id="supabase-impact-status" class="public-content-status" role="status">Loading published impact metrics…</p>
+        <div class="impact-grid" id="supabase-impact-metrics"></div>
 
         <a href="impact.html" class="button button-yellow">
           Discover Our Impact →
@@ -1390,61 +1286,19 @@
     </section>
 
     <!-- NEWS & EVENTS -->
-    <section class="news-section" id="news-events" aria-labelledby="news-events-heading">
+    <section class="news-section" id="news-events" aria-labelledby="news-events-heading" data-homepage-section="updates">
       <div class="container">
 
         <p class="section-kicker">NEWS &amp; EVENTS</p>
 
-        <h2 id="news-events-heading">Updates From Our Community</h2>
+        <h2 id="news-events-heading" data-homepage-field="title">Updates From Our Community</h2>
 
-        <p class="news-intro">
+        <p class="news-intro" data-homepage-field="subtitle">
           Featured news and events from our programmes and community activities.
         </p>
 
-        <article class="event-card">
-          <img
-            src="assets/scouts-camp-2026-poster.jpg"
-            alt="End of Year Camp poster, December 4 to 9, 2026, at Bugiri Youths Retreat Centre in Kawuku-Entebbe"
-            loading="lazy"
-            decoding="async"
-          >
-
-          <div class="event-card-content">
-            <span class="event-label">Featured Event</span>
-            <h3>End-of-Year Scouts Camp</h3>
-            <p class="event-date">Dates: December 4 to 9, 2026</p>
-            <p class="event-location">
-              Venue: Bugiri Youths Retreat Centre Camping Site, Kawuku-Entebbe
-            </p>
-            <p>
-              For more information, call 0764 586681.
-            </p>
-            <a href="tel:+256764586681" class="button button-yellow">
-              Call About the Camp →
-            </a>
-
-            <figure class="event-website">
-              <a
-                href="https://www.alleyesonusuganda.com"
-                class="event-website-qr"
-                aria-label="Visit the All Eyes on Us Uganda website"
-              >
-                <img
-                  src="assets/alleyesonusuganda-website-qr.png"
-                  alt="QR code linking to www.alleyesonusuganda.com"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </a>
-              <figcaption class="event-website-copy">
-                <p>Scan or click to visit our website</p>
-                <a href="https://www.alleyesonusuganda.com">
-                  www.alleyesonusuganda.com
-                </a>
-              </figcaption>
-            </figure>
-          </div>
-        </article>
+        <p id="public-updates-status" class="public-content-status" role="status">Loading published news and upcoming events…</p>
+        <div class="public-content-grid" id="public-updates"></div>
 
       </div>
     </section>
@@ -1673,6 +1527,8 @@
       © <span id="year"></span> All Eyes on Us Uganda – Kalleous Organization Ltd.
       <br>
       Website supported by JardevTech.
+      <br>
+      <a class="admin-entry" href="admin-login.html" aria-label="Admin sign in">n</a>
     </div>
 
   </footer>
@@ -1681,6 +1537,10 @@
     // Automatic copyright year
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="public-content.js"></script>
 
 </body>
 </html>

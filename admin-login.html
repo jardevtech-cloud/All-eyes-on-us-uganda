@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin sign in | All Eyes on Us Uganda</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    :root { color-scheme: light; --ink:#171717; --muted:#707277; --line:#e6e6e2; --yellow:#fcdc04; --red:#d9232a; font-family:"DM Sans",Arial,sans-serif; }
+    * { box-sizing:border-box; }
+    body { display:grid; min-height:100vh; margin:0; place-items:center; padding:24px; background:#f7f7f5; color:var(--ink); }
+    .card { width:min(430px,100%); padding:30px; border:1px solid var(--line); border-radius:15px; background:#fff; box-shadow:0 16px 50px #0000000c; }
+    .brand { display:flex; align-items:center; gap:11px; margin-bottom:25px; }
+    .brand img { width:48px; height:48px; object-fit:contain; }
+    .brand strong { font-size:13px; font-weight:900; line-height:1.35; }
+    .brand strong span { display:block; color:var(--red); }
+    h1 { margin:0; font-family:Arial,sans-serif; font-size:25px; letter-spacing:-.7px; }
+    .intro { margin:7px 0 20px; color:var(--muted); font-size:13px; line-height:1.55; }
+    form { display:grid; gap:14px; }
+    label { display:grid; gap:6px; font-size:11px; font-weight:800; }
+    input { width:100%; height:42px; padding:0 11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font:inherit; font-size:13px; }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid #bc9e00; outline-offset:2px; }
+    button { min-height:42px; padding:0 14px; border:0; border-radius:8px; background:var(--ink); color:#fff; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    button:hover { background:#333; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    .link { display:inline-block; margin-top:14px; color:#514600; font-size:11px; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+    .notice { margin:0 0 14px; padding:11px 12px; border:1px solid #f1e7a5; border-radius:8px; background:#fffbea; color:#5f5312; font-size:11px; line-height:1.5; }
+    .notice.error { border-color:#efcfcc; background:#fff2f1; color:#882721; }
+    .notice.success { border-color:#cfe5d6; background:#eff9f2; color:#28623e; }
+    [hidden] { display:none !important; }
+    @media(max-width:480px) { .card { padding:23px 19px; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="">
+      <strong>ALL EYES ON US<span>UGANDA</span></strong>
+    </a>
+    <div id="auth-notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="login-pane">
+      <h1>Admin sign in</h1>
+      <p class="intro" id="login-intro">Sign in with the account details set for your organisation.</p>
+      <form id="login-form">
+        <label>Email address<input name="identity" type="email" autocomplete="username" required maxlength="254"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <a class="link" href="#reset" id="show-reset">Forgot your password?</a>
+    </section>
+    <section id="reset-pane" hidden>
+      <h1>Reset password</h1>
+      <p class="intro">Enter your account email. If an account exists, we’ll send a secure password-reset link.</p>
+      <form id="reset-form">
+        <label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+        <button type="submit">Send reset link</button>
+      </form>
+      <a class="link" href="#login" id="show-login-from-reset">Back to sign in</a>
+    </section>
+    <section id="password-pane" hidden>
+      <h1 id="password-title">Set a new password</h1>
+      <p class="intro">Choose a unique password with at least 12 characters.</p>
+      <form id="password-form">
+        <label>New password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+        <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+        <button type="submit">Set password</button>
+      </form>
+    </section>
+    <p class="intro" id="account-note" style="margin:22px 0 0;font-size:10px">Accounts are invitation-only. Contact the organisation administrator if you need access.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="auth-client.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

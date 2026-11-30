@@ -426,170 +426,9 @@
             </p>
         </div>
 
-        <div class="program-grid">
-
-            <!-- DANCE -->
-            <article class="program-card" id="dance">
-                <img
-                    src="assets/dance1.jpg"
-                    alt="Young people participating in dance"
-                    loading="lazy"
-                 decoding="async">
-
-                <div class="program-card-content">
-                    <span class="program-number">
-                        <img src="assets/dancing-icon.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                        PROGRAMME 01
-                    </span>
-                    <h3>Dance and Cultural Expression</h3>
-
-                    <p>
-                        We encourage young people to express themselves
-                        through dance, movement and cultural performance.
-                        Dance provides an opportunity to develop creativity,
-                        confidence and teamwork.
-                    </p>
-
-                    <ul>
-                        <li>Dance practice and performance</li>
-                        <li>Cultural expression and creativity</li>
-                        <li>Teamwork and coordination</li>
-                        <li>Participation in community showcases</li>
-                    </ul>
-
-                    <span class="program-tag">Creativity • Culture • Confidence</span>
-                </div>
-            </article>
-
-            <!-- ACROBATICS -->
-            <article class="program-card" id="acrobatics">
-                <img
-                    src="assets/Acrobatics performance.jpg"
-                    alt="Acrobatics performance"
-                    loading="lazy"
-                 decoding="async">
-
-                <div class="program-card-content">
-                    <span class="program-number">PROGRAMME 02</span>
-                    <h3>Acrobatics</h3>
-
-                    <p>
-                        Our acrobatics activities encourage physical
-                        expression, coordination, discipline and
-                        cooperation through supervised practice
-                        and performance.
-                    </p>
-
-                    <ul>
-                        <li>Coordination and body awareness</li>
-                        <li>Teamwork and cooperation</li>
-                        <li>Practice and performance preparation</li>
-                        <li>Confidence and discipline</li>
-                    </ul>
-
-                    <span class="program-tag">Discipline • Teamwork • Skill</span>
-                </div>
-            </article>
-
-            <!-- BAND -->
-            <article class="program-card" id="band">
-                <img
-                    src="assets/band.jpg"
-                    alt="Community music band"
-                    loading="lazy"
-                 decoding="async">
-
-                <div class="program-card-content">
-                    <span class="program-number">PROGRAMME 03</span>
-                    <h3>Music and Brass Band</h3>
-
-                    <p>
-                        Through music and band activities, young people
-                        can explore musical expression, develop discipline
-                        and learn how to work together as a group.
-                    </p>
-
-                    <ul>
-                        <li>Music and rhythm practice</li>
-                        <li>Group coordination</li>
-                        <li>Performance preparation</li>
-                        <li>Participation in community events</li>
-                    </ul>
-
-                    <span class="program-tag">Music • Expression • Cooperation</span>
-                </div>
-            </article>
-
-            <!-- SCOUTING -->
-            <article class="program-card" id="scouting">
-                <img
-                    src="assets/Scout.jpg"
-                    alt="Scouting and youth activities"
-                    loading="lazy"
-                 decoding="async">
-
-                <div class="program-card-content">
-                    <span class="program-number">PROGRAMME 04</span>
-                    <h3>Scouting and Community Participation</h3>
-
-                    <p>
-                        We value activities that encourage young people
-                        to become responsible, active and helpful members
-                        of their communities.
-                    </p>
-
-                    <ul>
-                        <li>Teamwork and leadership development</li>
-                        <li>Community participation</li>
-                        <li>Responsibility and service</li>
-                        <li>Outdoor and group activities</li>
-                    </ul>
-
-                    <span class="program-tag">Service • Responsibility • Unity</span>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- EDUCATION SUPPORT -->
-    <section class="section education-section" id="education">
-
-        <div class="education-content">
-
-            <div>
-                <img
-                    src="assets/our-story.jpg"
-                    alt="All Eyes on Us Uganda community activities"
-                    loading="lazy"
-                 decoding="async">
-            </div>
-
-            <div>
-                <span class="eyebrow">Programme 05</span>
-
-                <h2>Education and Learning Support</h2>
-
-                <p>
-                    We recognise the importance of education in helping
-                    children and young people build a better future.
-                    Our education support activities aim to encourage
-                    learning and connect young people with opportunities.
-                </p>
-
-                <ul>
-                    <li>Encouraging participation in education</li>
-                    <li>Learning and personal development activities</li>
-                    <li>Connecting young people with opportunities</li>
-                    <li>Community support for learning</li>
-                </ul>
-
-                <a href="contact.html" class="action-button red">
-                    Contact Us
-                </a>
-            </div>
-
-        </div>
+        <p id="supabase-programmes-status" class="program-data-status" role="status">Live programme records are loading.</p>
+        <div class="program-grid" id="public-programmes"></div>
+        <p id="public-programmes-empty" class="program-data-status" role="status" hidden></p>
     </section>
 
     <!-- CALL TO ACTION -->
@@ -682,10 +521,13 @@
 
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
     <script>
-        document.getElementById("copyright-year").textContent =
-            new Date().getFullYear();
+        document.getElementById("copyright-year").textContent = new Date().getFullYear();
     </script>
+    <script src="public-content.js"></script>
 
 </body>
 </html>

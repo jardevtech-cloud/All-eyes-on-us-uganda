@@ -730,6 +730,23 @@ main:focus-visible {
 .footer-bottom { border-top: 1px solid rgba(252, 220, 4, 0.15); padding: 8px 0; font-size: 9px; color: var(--muted); }
 .footer-bottom .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .footer-bottom b { color: var(--flag-yellow); }
+.admin-entry { display: inline-block; margin-top: 7px; color: inherit; font-size: 9px; opacity: .08; text-decoration: none; transition: opacity .2s ease; }
+.admin-entry:hover { opacity: .16; text-decoration: underline; text-underline-offset: 3px; }
+.admin-entry:focus-visible { opacity: .75; }
+.admin-entry:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.admin-access { display: flex; justify-content: center; padding: 14px; background: var(--flag-black); color: var(--muted); }
+.public-content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.public-content-card { min-width: 0; padding: 18px; border: 1px solid rgba(128, 128, 128, .28); border-radius: 12px; background: rgba(255, 255, 255, .96); color: #171717; }
+.public-content-card h3 { margin: 10px 0 6px; font-size: 18px; }
+.public-content-card p { margin: 7px 0; line-height: 1.65; }
+.public-content-card .public-card-image { width: 100%; max-height: 220px; border-radius: 8px; object-fit: cover; }
+.public-card-meta { color: #686868; font-size: 11px; }
+.public-content-status { min-height: 1.4em; margin: 8px 0; font-size: 12px; }
+.public-content-status.error { color: #a92b26; }
+.testimonial-card blockquote { margin: 8px 0 16px; font-size: 15px; line-height: 1.7; }
+.project-section { padding: var(--section-space, 60px) var(--layout-gutter, 5%); background: #f7f7f5; color: #171717; }
+.project-section h2 { margin: 8px 0 18px; }
+.project-section .public-content-card { box-shadow: 0 7px 22px rgba(0,0,0,.07); }
 
 /* --- RESPONSIVE MEDIA QUERIES --- */
 @media(max-width: 1180px) {
