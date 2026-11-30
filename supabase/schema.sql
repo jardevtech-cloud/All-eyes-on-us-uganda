@@ -256,8 +256,14 @@ for select to anon using (true);
 create policy homepage_content_authenticated_all on public.homepage_content
 for all to authenticated using (true) with check (true);
 
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('media', 'media', true, null)
+on conflict (id) do update
+set public = excluded.public,
+    file_size_limit = excluded.file_size_limit;
+
 insert into storage.buckets (id, name, public)
-values ('media', 'media', true), ('documents', 'documents', false)
+values ('documents', 'documents', false)
 on conflict (id) do update set public = excluded.public;
 
 drop policy if exists media_public_select on storage.objects;

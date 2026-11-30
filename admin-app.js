@@ -435,7 +435,7 @@
       appendFormField(recordForm, field, record && record[field.name], record);
     });
     if (table === "media_gallery") {
-      const note = make("p", { className: "notice full" }, "Saving this item makes its media public immediately. Files over 6 MiB upload resumably; the Supabase Storage size limit still applies.");
+      const note = make("p", { className: "notice full" }, "Saving this item makes its media public immediately. Files over 6 MiB upload resumably. Ensure the media bucket exists and the Supabase global upload limit is at least 50 MB; your plan may limit larger files.");
       recordForm.append(note);
     }
     const actions = make("div", { className: "dialog-actions full" });

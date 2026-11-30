@@ -609,6 +609,15 @@
       object-fit: contain;
     }
 
+    .contributor-logo a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+    }
+
     .contributor-logo--group {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1106,10 +1115,12 @@
           <article class="contributor-card">
 
             <div class="contributor-logo">
-              <img
-                src="assets/jardevtech.jpg"
-                alt="JardevTech logo"
-               loading="lazy" decoding="async">
+              <a href="https://jardevtech.site/" target="_blank" rel="noopener noreferrer" aria-label="Visit JardevTech website (opens in a new tab)">
+                <img
+                  src="assets/jardevtech.jpg"
+                  alt="JardevTech logo"
+                 loading="lazy" decoding="async">
+              </a>
             </div>
 
             <h3>JardevTech</h3>
@@ -1124,12 +1135,14 @@
           <article class="contributor-card">
 
             <div class="contributor-logo contributor-logo--group">
-              <img
-                src="assets/scout-logo.png"
-                alt="Makindye Scouts logo"
-                loading="lazy"
-                decoding="async"
-              >
+              <a href="https://makindyescouts.site/" target="_blank" rel="noopener noreferrer" aria-label="Visit Makindye Scouts Council website (opens in a new tab)">
+                <img
+                  src="assets/scout-logo.png"
+                  alt="Makindye Scouts logo"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
               <img
                 src="assets/westscoutsuganda.png"
                 alt="West Scouts Uganda logo"
