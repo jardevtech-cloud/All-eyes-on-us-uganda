@@ -744,7 +744,7 @@ main:focus-visible {
 .public-content-status { min-height: 1.4em; margin: 8px 0; font-size: 12px; }
 .public-content-status.error { color: #a92b26; }
 .testimonial-card blockquote { margin: 8px 0 16px; font-size: 15px; line-height: 1.7; }
-.project-section { padding: var(--section-space, 60px) var(--layout-gutter, 5%); background: #f7f7f5; color: #171717; }
+.project-section { padding: var(--section-space, 60px) var(--layout-gutter, 5%); background: #080808; color: #fff; }
 .project-section h2 { margin: 8px 0 18px; }
 .project-section .public-content-card { box-shadow: 0 7px 22px rgba(0,0,0,.07); }
 

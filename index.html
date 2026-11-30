@@ -200,19 +200,19 @@
     /* PROGRAMMES */
 
     .programme-strip {
-      background: white;
-      color: #111;
+      background: #111;
+      color: var(--white);
       padding: 32px 0;
     }
 
     .programme-strip h2 {
-      color: #111;
+      color: var(--white);
       font-size: 28px;
       margin: 0 0 8px;
     }
 
     .programme-strip-intro {
-      color: #555;
+      color: #ccc;
       margin-bottom: 22px;
     }
 
@@ -225,8 +225,8 @@
     .programme-card {
       text-align: center;
       min-width: 0;
-      background-color: white;
-      border-color: white;
+      background-color: #111;
+      border-color: #222;
     }
 
     .programme-card img {
@@ -245,13 +245,13 @@
     }
 
     .programme-card h3 {
-      color: #000;
+      color: var(--white);
       font-size: 15px;
       margin: 12px 0 5px;
     }
 
     .programme-card p {
-      color: #322c2c;
+      color: #ccc;
       font-size: 12px;
       line-height: 1.5;
     }
@@ -1091,31 +1091,6 @@
       </div>
     </section>
 
-    <!-- PROGRAMMES -->
-    <section class="programme-strip" data-homepage-section="programmes">
-      <div class="container">
-
-        <h2 data-homepage-field="title">Our Programmes</h2>
-
-        <p class="programme-strip-intro" data-homepage-field="subtitle">
-          Discover how we use creativity, culture and learning to create opportunities.
-        </p>
-
-        <p id="public-programmes-status" class="public-content-status" role="status">Loading published programmes…</p>
-        <div class="programme-grid"></div>
-      </div>
-    </section>
-
-    <section class="project-section" data-homepage-section="projects">
-      <div class="container">
-        <p class="section-kicker">OUR PROJECTS</p>
-        <h2 data-homepage-field="title">Current Projects</h2>
-        <p data-homepage-field="subtitle">Projects published by All Eyes on Us Uganda.</p>
-        <p id="public-projects-status" class="public-content-status" role="status">Loading published projects…</p>
-        <div class="public-content-grid" id="public-projects"></div>
-      </div>
-    </section>
-
     <!-- ABOUT -->
     <section class="about-section" data-homepage-section="about">
       <div class="container about-layout">
@@ -1192,6 +1167,21 @@
           Discover Our Impact →
         </a>
 
+      </div>
+    </section>
+
+    <!-- PROGRAMMES -->
+    <section class="programme-strip" data-homepage-section="programmes">
+      <div class="container">
+
+        <h2 data-homepage-field="title">Our Programmes</h2>
+
+        <p class="programme-strip-intro" data-homepage-field="subtitle">
+          Discover how we use creativity, culture and learning to create opportunities.
+        </p>
+
+        <p id="public-programmes-status" class="public-content-status" role="status">Loading published programmes…</p>
+        <div class="programme-grid"></div>
       </div>
     </section>
 
@@ -1302,6 +1292,17 @@
           Read Our Story →
         </a>
 
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="project-section" data-homepage-section="projects">
+      <div class="container">
+        <p class="section-kicker">OUR PROJECTS</p>
+        <h2 data-homepage-field="title">Current Projects</h2>
+        <p data-homepage-field="subtitle">Projects published by All Eyes on Us Uganda.</p>
+        <p id="public-projects-status" class="public-content-status" role="status">Loading published projects…</p>
+        <div class="public-content-grid" id="public-projects"></div>
       </div>
     </section>
 
