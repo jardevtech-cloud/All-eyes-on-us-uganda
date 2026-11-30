@@ -435,7 +435,7 @@
       appendFormField(recordForm, field, record && record[field.name], record);
     });
     if (table === "media_gallery") {
-      const note = make("p", { className: "notice full" }, "Saving this item makes its media public immediately.");
+      const note = make("p", { className: "notice full" }, "Saving this item makes its media public immediately. Files over 6 MiB upload resumably; the Supabase Storage size limit still applies.");
       recordForm.append(note);
     }
     const actions = make("div", { className: "dialog-actions full" });
@@ -484,12 +484,18 @@
     let uploaded = null;
     const oldAsset = existing ? assetForRecord(table, existing) : null;
     const submit = recordForm.querySelector('button[type="submit"]');
+    const submitLabel = submit.textContent;
     submit.disabled = true;
     try {
       if (uploadInput && uploadInput.files && uploadInput.files[0]) {
         const file = uploadInput.files[0];
-        if (file.size > 10 * 1024 * 1024) throw new Error("Media files must be no larger than 10 MB.");
-        uploaded = await app.uploadMediaAsset(file, { allowVideo: uploadInput.dataset.media === "true" });
+        uploaded = await app.uploadMediaAsset(file, {
+          allowVideo: uploadInput.dataset.media === "true",
+          onProgress: function (bytesUploaded, bytesTotal) {
+            const percentage = bytesTotal ? Math.floor(bytesUploaded / bytesTotal * 100) : 0;
+            submit.textContent = "Uploading " + percentage + "%";
+          }
+        });
         const column = uploadInput.dataset.assetColumn;
         record[column] = uploaded.file_url;
         if (table === "media_gallery") {
@@ -504,6 +510,7 @@
         if (fileField && !record[fileField.name]) record[fileField.name] = existing[fileField.name];
       }
 
+      if (uploaded) submit.textContent = "Saving record…";
       if (table === "homepage_content") {
         await app.upsertHomepageContent(record);
       } else if (existing) {
@@ -524,6 +531,7 @@
       showToast("Could not save " + singular(table) + ": " + error.message);
       return;
     } finally {
+      submit.textContent = submitLabel;
       submit.disabled = false;
     }
     if (uploaded && oldAsset && oldAsset !== uploaded.storage_path && oldAsset !== uploaded.file_url) {

@@ -123,6 +123,52 @@
     return global.crypto.randomUUID() + "-" + safeFileName;
   }
 
+  function getResumableUploadEndpoint() {
+    const projectUrl = new URL(config.url);
+    const projectSuffix = ".supabase.co";
+    const storageHost = projectUrl.hostname.endsWith(projectSuffix)
+      ? projectUrl.hostname.slice(0, -projectSuffix.length) + ".storage.supabase.co"
+      : projectUrl.host;
+    return projectUrl.protocol + "//" + storageHost + "/storage/v1/upload/resumable";
+  }
+
+  async function uploadResumable(activeClient, storagePath, file, onProgress) {
+    if (!global.tus || typeof global.tus.Upload !== "function") {
+      throw new Error("Resumable upload support is unavailable. Reload the page and try again.");
+    }
+    const sessionResult = await activeClient.auth.getSession();
+    if (sessionResult.error) throw sessionResult.error;
+    const session = sessionResult.data && sessionResult.data.session;
+    if (!session || !session.access_token) {
+      throw new Error("Your sign-in session expired. Sign in again before uploading media.");
+    }
+
+    return new Promise(function (resolve, reject) {
+      const upload = new global.tus.Upload(file, {
+        endpoint: getResumableUploadEndpoint(),
+        retryDelays: [0, 3000, 5000, 10000, 20000],
+        headers: {
+          authorization: "Bearer " + session.access_token
+        },
+        uploadDataDuringCreation: true,
+        removeFingerprintOnSuccess: true,
+        chunkSize: 6 * 1024 * 1024,
+        metadata: {
+          bucketName: "media",
+          objectName: storagePath,
+          contentType: file.type,
+          cacheControl: "3600"
+        },
+        onError: reject,
+        onProgress: function (bytesUploaded, bytesTotal) {
+          if (typeof onProgress === "function") onProgress(bytesUploaded, bytesTotal);
+        },
+        onSuccess: resolve
+      });
+      upload.start();
+    });
+  }
+
   function withOrder(query, table, options) {
     const spec = getTableSpec(table);
     const order = options && options.orderBy ? [options.orderBy, options.ascending !== false] : spec.order;
@@ -330,12 +376,16 @@
 
     const storagePath = createStoragePath(file);
     const storage = activeClient.storage.from("media");
-    const uploadResult = await storage.upload(storagePath, file, {
-      cacheControl: "3600",
-      contentType: file.type,
-      upsert: false
-    });
-    if (uploadResult.error) throw uploadResult.error;
+    if (file.size > 6 * 1024 * 1024) {
+      await uploadResumable(activeClient, storagePath, file, options && options.onProgress);
+    } else {
+      const uploadResult = await storage.upload(storagePath, file, {
+        cacheControl: "3600",
+        contentType: file.type,
+        upsert: false
+      });
+      if (uploadResult.error) throw uploadResult.error;
+    }
 
     const publicUrlResult = storage.getPublicUrl(storagePath);
     const fileUrl = publicUrlResult.data && publicUrlResult.data.publicUrl;
