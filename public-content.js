@@ -568,7 +568,7 @@
         video.src = sourceVideo.src;
         video.controls = true;
         video.autoplay = true;
-        video.muted = true;
+        video.muted = false;
         video.playsInline = true;
         content.append(video);
       }

@@ -124,6 +124,28 @@
       border: 1px solid rgba(255, 255, 255, .35);
     }
 
+    .hero-video-toggle {
+      position: absolute;
+      right: 4%;
+      bottom: 18px;
+      z-index: 3;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 24px;
+      background: rgba(0, 0, 0, .72);
+      color: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-video-toggle:hover,
+    .hero-video-toggle:focus-visible {
+      background: var(--yellow);
+      color: #000;
+    }
+
     .hero-content {
       padding: 48px 0;
       max-width: 720px;
@@ -1013,7 +1035,8 @@
     /* REDUCED MOTION ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-video {
+      .hero-video,
+      .hero-video-toggle {
         display: none;
       }
 
@@ -1053,6 +1076,15 @@
         <source src="assets/breakfast1.mp4" type="video/mp4">
         Your browser does not support background video.
       </video>
+
+      <button
+        class="hero-video-toggle"
+        id="hero-video-sound-toggle"
+        type="button"
+        aria-label="Unmute background video"
+      >
+        Unmute video
+      </button>
 
       <!-- ORGANISATION LOGO -->
       <img
@@ -1561,6 +1593,17 @@
   <script>
     // Automatic copyright year
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const heroVideo = document.querySelector(".hero-video");
+    const heroVideoSoundToggle = document.getElementById("hero-video-sound-toggle");
+    if (heroVideo && heroVideoSoundToggle) {
+      heroVideoSoundToggle.addEventListener("click", function () {
+        heroVideo.muted = !heroVideo.muted;
+        const action = heroVideo.muted ? "Unmute" : "Mute";
+        heroVideoSoundToggle.textContent = action + " video";
+        heroVideoSoundToggle.setAttribute("aria-label", action + " background video");
+      });
+    }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
